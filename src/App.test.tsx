@@ -42,10 +42,27 @@ const backend = vi.hoisted(() => {
 
 vi.mock('./api', () => ({ api: backend.api }))
 
-beforeEach(() => { localStorage.clear(); backend.records.length = 0; backend.published.length = 0; vi.clearAllMocks(); vi.stubEnv('VITE_LOCAL_ADMIN', 'false') })
+beforeEach(() => { localStorage.clear(); localStorage.setItem('unreal-academy-state', JSON.stringify({ onboardingDismissed: true })); backend.records.length = 0; backend.published.length = 0; vi.clearAllMocks(); vi.stubEnv('VITE_LOCAL_ADMIN', 'false') })
 afterEach(() => { cleanup(); vi.unstubAllEnvs() })
 
 describe('student experience', () => {
+  it('builds and saves a first-use plan using the learner selections', async () => {
+    localStorage.clear()
+    const user = userEvent.setup()
+    render(<App />)
+    expect(await screen.findByRole('dialog', { name: /Sana uygun öğrenme planını kuralım/i })).toBeTruthy()
+    await user.selectOptions(screen.getByLabelText(/UE5 seviyen/i), 'some')
+    await user.selectOptions(screen.getByLabelText(/Blueprint kullandın mı/i), 'true')
+    await user.selectOptions(screen.getByLabelText(/Haftalık çalışma hedefi/i), '8')
+    await user.selectOptions(screen.getByLabelText(/^Program$/i), 'horror')
+    await user.click(screen.getByRole('button', { name: /AI sistemleri/i }))
+    await user.click(screen.getByRole('button', { name: /Planımı oluştur/i }))
+    const saved = JSON.parse(localStorage.getItem('unreal-academy-state')!)
+    expect(saved.onboarding).toMatchObject({ level: 'some', usedBlueprint: true, goal: 'ai', weeklyHours: 8, program: 'horror' })
+    expect(saved.onboardingDismissed).toBe(true)
+    expect(await screen.findByText(/SANA ÖZEL ÖĞRENME PLANI/i)).toBeTruthy()
+  })
+
   it('keeps the admin authoring screen closed without a server admin session', async () => {
     const user = userEvent.setup()
     render(<App />)
