@@ -12,6 +12,8 @@ export type Lesson = {
   deliverable: string
   criteria: string[]
   mistakes: string[]
+  artifact?: string
+  testSteps?: string[]
   next?: string
   tag: string
   published: boolean
@@ -69,6 +71,8 @@ export function lessonFromContent(item: PublishedContent): Lesson | null {
     deliverable: stringValue(item.payload.deliverable),
     criteria: stringList(item.payload.criteria),
     mistakes: stringList(item.payload.commonMistakes),
+    artifact: stringValue(item.payload.artifact),
+    testSteps: stringList(item.payload.testSteps),
     next: stringValue(item.payload.nextLessonId) || undefined,
     tag: stringValue(item.payload.tag, 'Blueprint'),
     published: true,

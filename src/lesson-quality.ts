@@ -1,0 +1,26 @@
+import type { Lesson } from './content'
+
+type LessonQuality = Pick<Lesson, 'artifact' | 'testSteps'>
+
+export const lessonQuality: Record<string, LessonQuality> = {
+  'ue-intro': { artifact: 'Maps/FirstRoom.umap', testSteps: ['Content Browser’da Maps/FirstRoom.umap dosyasına çift tıklayıp seviyeyi aç.', 'World Outliner’dan Floor aktörünü seç; Details panelinde Transform alanlarını gör.', 'Ctrl+S ile kaydet, yıldız işaretinin kaybolduğunu doğrula.'] },
+  'editor-viewport': { artifact: 'ViewportTestCube aktörü ve kaydedilmiş FirstRoom seviyesi', testSteps: ['ViewportTestCube’u World Outliner’dan seç ve F ile odaklan.', 'Sağ fare + WASD ile hareket edip sahnenin farklı noktalarını incele.', 'Seçim ve viewport düzenini kaydedip seviyeyi yeniden aç.'] },
+  'actor-transform': { artifact: 'BP_TestProp adlı Actor Blueprint ve sahne örneği', testSteps: ['BP_TestProp’u derle ve seviyeye sürükle.', 'Details panelinde Location X=200, Rotation Z=45 ve Scale X=2 değerlerini doğrula.', 'Play in Editor başlat; aktörün çarpışma ve görünümünü sahnede kontrol et.'] },
+  'level-design': { artifact: 'LV_Blockout_Room01 isimli tek odalı blockout seviyesi', testSteps: ['Player Start noktasından Play in Editor başlat.', 'Odada duvarların içinden geçmeden dolaş ve kapı açıklığından çık.', 'Viewport’tan odanın tamamını gözden geçir; zemin ve duvar boşluklarını düzelt.'] },
+  materials: { artifact: 'M_BaseSurface materyali ve MI_Wall test örneği', testSteps: ['M_BaseSurface materyalini derle; hata veya shader uyarısı olmadığını doğrula.', 'MI_Wall açıp Base Color ve Roughness parametrelerini değiştir.', 'Instance’ı duvara uygula; ana materyali kopyalamadan görünümün güncellendiğini kontrol et.'] },
+  lighting: { artifact: 'LV_LumenRoom sahnesi ve ayarlanmış Sky Light', testSteps: ['Lumen etkinken sahneyi derle ve Play in Editor’da incele.', 'Işık kaynağını hareket ettir; dolaylı aydınlatmanın ve yansımaların güncellendiğini gözle.', 'Statik ve hareketli yüzeylerde gürültü veya beklenmeyen karanlık alanları kontrol et.'] },
+  'blueprint-basics': { artifact: 'BP_BeginPlayDemo Actor Blueprint', testSteps: ['Blueprint’i Compile et ve derleme hatası olmadığını doğrula.', 'Actor’ı seviyeye koyup Play in Editor başlat.', 'Output Log veya ekrandaki Print String mesajının oyun başlarken bir kez göründüğünü kontrol et.'] },
+  'enhanced-input': { artifact: 'IA_Interact Input Action ve IMC_Player Mapping Context', testSteps: ['IMC_Player’ı oyuncunun BeginPlay akışında Enhanced Input Local Player Subsystem’e ekle.', 'Play in Editor’da E tuşuna bas; IA_Interact tetiklenmesini Print String ile gözle.', 'Eylemin yalnızca tetiklendiğinde çalıştığını ve ikinci kez basınca yeniden tetiklendiğini doğrula.'] },
+  'variables-branch': { artifact: 'BP_DoorState Blueprint ve bIsOpen Boolean değişkeni', testSteps: ['Compile edip bIsOpen başlangıçta false olduğunu kontrol et.', 'E tuşuna bir kez bas; Branch’in doğru çıkışı kapıyı açıp değişkeni true yapsın.', 'Tekrar bas; kapı kapansın ve değişken false değerine dönsün.'] },
+  umg: { artifact: 'WBP_InteractPrompt Widget Blueprint', testSteps: ['Create Widget ardından Add to Viewport çalıştır.', 'Play in Editor’da etkileşim alanına gir; “E ile etkileş” metninin görünmesini doğrula.', 'Widget’ı kaldırınca metnin ekrandan kaybolduğunu ve çözünürlükte taşmadığını kontrol et.'] },
+  animation: { artifact: 'ABP_CharacterLocomotion Animation Blueprint', testSteps: ['Skeletal Mesh’e ABP_CharacterLocomotion ata ve Compile et.', 'Play in Editor’da karakteri durdurup yürüt; Idle/Walk geçişlerini gözle.', 'Animasyon hızını değiştir; Speed değişkeninin state geçişini etkilediğini doğrula.'] },
+  niagara: { artifact: 'NS_Dust Niagara System', testSteps: ['Niagara system’i Compile edip seviyeye yerleştir.', 'Play in Editor’da partiküllerin beklenen bölgede doğup kaybolduğunu kontrol et.', 'Emitter’ı geçici kapatıp aç; görünürlük değişimini ve performans uyarılarını izle.'] },
+  metasounds: { artifact: 'MS_Ambience MetaSound Source', testSteps: ['MetaSound’u derle ve Preview ile dinle.', 'Play in Editor’da sesi tetikle; loop ve ses seviyesini kontrol et.', 'Attenuation ayarıyla oyuncu uzaklaştıkça sesin azaldığını doğrula.'] },
+  'ai-perception': { artifact: 'BB_Guard Blackboard ve BT_Guard Behavior Tree', testSteps: ['NavMesh Bounds Volume ekleyip P ile yürünebilir alanı doğrula.', 'AI Perception’a oyuncu algılama ayarlarını bağla; hedefi görünür alana sok.', 'Blackboard TargetActor değerinin dolduğunu ve Move To’nun AI’ı hedefe götürdüğünü gözle.'] },
+  'save-game': { artifact: 'SG_PlayerData SaveGame Blueprint ve BP_SaveManager', testSteps: ['Oyuncu verisini Save Game to Slot ile “PlayerSlot” adına kaydet.', 'Oyunu durdurup yeniden başlat; Does Save Game Exist ile kaydı kontrol et.', 'Load Game from Slot sonucu değişkenleri geri yüklediğini ve bozuk slotta güvenli varsayılan kullandığını doğrula.'] },
+  packaging: { artifact: 'TestBuild Windows paket klasörü ve build kontrol listesi', testSteps: ['Development build al; Output Log’da packaging işleminin başarılı tamamlandığını doğrula.', 'Paketlenmiş uygulamayı editör kapalıyken çalıştır.', 'Başlangıç seviyesi, input, UI, ses ve kayıt akışını kısa smoke test ile kontrol et.'] },
+}
+
+export function withLessonQuality(lesson: Lesson): Lesson {
+  return { ...lesson, ...(lessonQuality[lesson.id] ?? {}) }
+}

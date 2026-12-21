@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { completeLessonStatus, mergeProgress, statusAfterOpen, validateLesson } from './domain'
+import { lessonQuality } from './lesson-quality'
 
 const goodLesson = {
   id: 'door', title: 'Etkileşimli kapı', explanation: 'Oyuncu etkileşimi için bir Actor Blueprint oluştur ve giriş olayını animasyonla bağlayarak sonucu test et.',
@@ -9,6 +10,14 @@ const goodLesson = {
 }
 
 describe('lesson progress', () => {
+  it('provides an asset and editor verification steps for all sixteen core lessons', () => {
+    expect(Object.keys(lessonQuality)).toHaveLength(16)
+    for (const lesson of Object.values(lessonQuality)) {
+      expect(lesson.artifact?.trim().length).toBeGreaterThan(0)
+      expect(lesson.testSteps?.length).toBeGreaterThanOrEqual(3)
+    }
+  })
+
   it('opening a lesson sets in progress and never completes it', () => {
     expect(statusAfterOpen()).toBe('in_progress')
     expect(statusAfterOpen('completed')).toBe('completed')
