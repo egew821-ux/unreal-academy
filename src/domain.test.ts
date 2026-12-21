@@ -13,8 +13,13 @@ describe('lesson progress', () => {
   it('provides an asset and editor verification steps for all sixteen core lessons', () => {
     expect(Object.keys(lessonQuality)).toHaveLength(16)
     for (const lesson of Object.values(lessonQuality)) {
+      expect(lesson.explanation?.trim().length).toBeGreaterThan(160)
+      expect(lesson.steps?.length).toBeGreaterThanOrEqual(4)
+      expect(lesson.prerequisites?.length).toBeGreaterThan(0)
       expect(lesson.artifact?.trim().length).toBeGreaterThan(0)
       expect(lesson.testSteps?.length).toBeGreaterThanOrEqual(3)
+      expect(lesson.criteria?.length).toBeGreaterThanOrEqual(3)
+      expect(lesson.mistakes?.length).toBeGreaterThanOrEqual(2)
     }
   })
 
