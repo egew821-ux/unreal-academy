@@ -30,6 +30,8 @@ const progressSchema = z.object({
   quizBest: z.number().int().min(0).max(100).default(0),
   focusSeconds: z.number().int().min(0).max(500_000_000).default(0),
   workDays: z.record(z.string().max(10), z.number().int().min(0).max(500_000_000)).default({}),
+  onboarding: z.object({ level: z.enum(['new', 'some', 'experienced']), usedBlueprint: z.boolean(), goal: z.enum(['blueprint', 'horror', 'level-design', 'ui', 'ai', 'optimization']), weeklyHours: z.union([z.literal(2), z.literal(5), z.literal(8)]), program: z.enum(['core', 'horror']), createdAt: z.string().datetime() }).nullable().optional(),
+  onboardingDismissed: z.boolean().optional(),
 }).strip()
 const contentKindSchema = z.enum(['lesson', 'quiz', 'project', 'blueprint_node', 'troubleshooting', 'module', 'tag'])
 const payloadSchema = z.record(z.string(), z.unknown()).refine(value => JSON.stringify(value).length < 500_000, 'İçerik 500 KB sınırını aşamaz.')

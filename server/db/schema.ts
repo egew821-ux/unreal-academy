@@ -73,4 +73,6 @@ export type StoredProgress = {
   quizBest: number
   focusSeconds: number
   workDays: Record<string, number>
+  onboarding?: { level: 'new' | 'some' | 'experienced'; usedBlueprint: boolean; goal: 'blueprint' | 'horror' | 'level-design' | 'ui' | 'ai' | 'optimization'; weeklyHours: 2 | 5 | 8; program: 'core' | 'horror'; createdAt: string } | null
+  onboardingDismissed?: boolean
 }

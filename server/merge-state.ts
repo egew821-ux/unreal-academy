@@ -56,9 +56,11 @@ export function mergeProgress(remote: StoredProgress | null, local: StoredProgre
     quizBest: Math.max(remote.quizBest ?? 0, local.quizBest ?? 0),
     focusSeconds: Math.max(remote.focusSeconds ?? 0, local.focusSeconds ?? 0),
     workDays: Object.fromEntries([...new Set([...Object.keys(remote.workDays ?? {}), ...Object.keys(local.workDays ?? {})])].map(key => [key, Math.max(remote.workDays?.[key] ?? 0, local.workDays?.[key] ?? 0)])),
+    onboarding: local.onboarding && (!remote.onboarding || Date.parse(local.onboarding.createdAt) >= Date.parse(remote.onboarding.createdAt)) ? local.onboarding : remote.onboarding ?? null,
+    onboardingDismissed: Boolean(remote.onboardingDismissed || local.onboardingDismissed),
   }
 }
 
 export function emptyProgress(): StoredProgress {
-  return { status: {}, projects: {}, checkpoints: {}, evidence: {}, notes: {}, noteUpdatedAt: {}, activities: [], quizBest: 0, focusSeconds: 0, workDays: {} }
+  return { status: {}, projects: {}, checkpoints: {}, evidence: {}, notes: {}, noteUpdatedAt: {}, activities: [], quizBest: 0, focusSeconds: 0, workDays: {}, onboarding: null, onboardingDismissed: false }
 }

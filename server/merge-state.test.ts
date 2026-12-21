@@ -29,6 +29,17 @@ describe('remote progress merge', () => {
     expect(merged.notes.basics).toBe('local note')
     expect(merged.quizBest).toBe(90)
   })
+
+  it('keeps the latest onboarding plan and merges its dismissal across devices', () => {
+    const merged = mergeProgress(
+      progress({ onboarding: { level: 'new', usedBlueprint: false, goal: 'blueprint', weeklyHours: 2, program: 'core', createdAt: '2026-12-20T10:00:00.000Z' } }),
+      progress({ onboarding: { level: 'some', usedBlueprint: true, goal: 'ai', weeklyHours: 8, program: 'horror', createdAt: '2026-12-21T10:00:00.000Z' }, onboardingDismissed: true }),
+    )
+
+    expect(merged.onboarding?.goal).toBe('ai')
+    expect(merged.onboarding?.weeklyHours).toBe(8)
+    expect(merged.onboardingDismissed).toBe(true)
+  })
 })
 
 describe('server content validation', () => {
