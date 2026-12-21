@@ -3,8 +3,9 @@ import { completeLessonStatus, mergeProgress, statusAfterOpen, validateLesson } 
 import { lessonQuality } from './lesson-quality'
 
 const goodLesson = {
-  id: 'door', title: 'Etkileşimli kapı', explanation: 'Oyuncu etkileşimi için bir Actor Blueprint oluştur ve giriş olayını animasyonla bağlayarak sonucu test et.',
+  id: 'door', title: 'Etkileşimli kapı', explanation: 'Oyuncu etkileşimi için bir Actor Blueprint oluştur. Enhanced Input eylemini Boolean durumuna ve Branch akışına bağla. Timeline ile kapıyı hareket ettir ve sonucu Play in Editor içinde doğrula.',
   objective: 'E ile açılıp kapanan bir kapı Blueprint’i üret.', steps: ['Blueprint Class oluştur.', 'Input Action bağla.', 'Play in Editor ile test et.'],
+  artifact: 'BP_InteractiveDoor', testSteps: ['Compile et.', 'PIE’da E tuşuna bas.', 'Kapının iki durumda da çalıştığını doğrula.'], prerequisites: ['Blueprint temelleri'],
   tools: ['Blueprint Editor'], deliverable: 'Açılıp kapanan kapı Blueprint’i.', criteria: ['Compile başarılı.'], mistakes: ['Input context eklenmemiş.'],
   next: 'lighting', durationMinutes: 30, sources: ['https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprints-visual-scripting-in-unreal-engine'],
 }

@@ -75,8 +75,9 @@ describe('server content validation', () => {
 
   it('allows complete lesson content and leaves optional quality gaps as warnings', () => {
     const result = validateContent('lesson', {
-      title: 'Etkileşimli kapı', objective: 'E tuşuyla kapıyı açıp kapat.', explanation: 'Actor Blueprint ile kapı davranışı oluştur ve PIE içinde inputu doğrula.',
+      title: 'Etkileşimli kapı', objective: 'E tuşuyla kapıyı açıp kapat.', explanation: 'Bir Actor Blueprint ile kapı davranışı kur. Enhanced Input Action, Boolean durum ve Branch akışını bağla. Timeline ile hareketi üret ve PIE içinde iki yönü de doğrula.',
       steps: ['BP_Door oluştur', 'E inputunu Branch ile bağla', 'Play in Editor ile test et'], tools: ['Blueprint Editor'],
+      artifact: 'BP_Door Actor Blueprint', prerequisites: ['Blueprint temelleri'], testSteps: ['Compile et', 'PIE’da E’ye bas', 'İkinci basışta kapandığını doğrula'],
       deliverable: 'Açılıp kapanan kapı Blueprint’i', criteria: ['E tuşu iki durumu değiştirir'],
       sources: ['https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprints-visual-scripting-in-unreal-engine'],
       durationMinutes: 25, commonMistakes: ['Input Mapping Context eklenmemiş'],

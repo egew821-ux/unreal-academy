@@ -61,9 +61,12 @@ export function validateContent(kind: string, payload: Record<string, unknown>):
   if (kind === 'lesson') {
     if (!str('objective')) errors.push('Öğrenme hedefi eksik')
     if (!str('explanation')) errors.push('Açıklama eksik')
-    if (str('explanation').length < 40) errors.push('Çok kısa açıklama')
-    if (!list('steps').length) errors.push('Uygulama adımı yok')
-    if (!str('deliverable') || !list('criteria').length) errors.push('Teslim kriteri yok')
+    if (str('explanation').length < 120) errors.push('Açıklama en az 120 karakter olmalı')
+    if (list('steps').length < 3) errors.push('En az üç uygulama adımı gerekli')
+    if (!str('artifact')) errors.push('Üretilecek asset veya Blueprint eksik')
+    if (list('testSteps').length < 3) errors.push('En az üç test adımı gerekli')
+    if (!list('prerequisites').length) errors.push('Ön koşullar eksik')
+    if (!str('deliverable') || !list('criteria').length) errors.push('Teslim kriteri eksik')
     const resources = list('sources') as string[]
     if (!resources.length) errors.push('Kaynak bağlantısı yok')
     for (const resource of resources) {
@@ -71,7 +74,6 @@ export function validateContent(kind: string, payload: Record<string, unknown>):
     }
     const normalized = (list('steps') as string[]).map(item => item.trim().toLocaleLowerCase('tr'))
     if (new Set(normalized).size !== normalized.length) errors.push('Aynı adımın tekrar edilmesi')
-    if (list('steps').length === 1) warnings.push('Ders tek bir uygulama adımına sahip')
     if (resources.length < 2) warnings.push('Kaynak sayısı az')
     if (typeof payload.durationMinutes !== 'number' || payload.durationMinutes <= 0) warnings.push('Ders süresi girilmemiş')
     if (!list('tools').length) warnings.push('Araç listesi boş')
