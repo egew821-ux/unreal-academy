@@ -37,6 +37,7 @@ import {
 import {
   defaultExtendedLessonContent,
   extendedLessonContent,
+  lessonDeepDive,
 } from "../data/curriculum-content";
 import { ProgressDashboard } from "../components/ProgressDashboard";
 import {
@@ -2634,6 +2635,12 @@ export default function Home() {
               const deep =
                 extendedLessonContent[selectedLesson.id] ??
                 defaultExtendedLessonContent;
+              const dive =
+                lessonDeepDive[selectedLesson.id] ?? {
+                  practice: deep.workflow.slice(0, 2),
+                  debugChecklist: deep.checkpoints.slice(0, 3),
+                  stretchGoal: deep.assignment,
+                };
               const evidence =
                 lessonEvidence[selectedLesson.id] ?? defaultEvidence;
               return (
@@ -2672,6 +2679,29 @@ export default function Home() {
                       <li key={checkpoint}>{checkpoint}</li>
                     ))}
                   </ul>
+                  <div className="lesson-concepts">
+                    <h3>Derinleşme planı</h3>
+                    <div className="lesson-concept">
+                      <strong>Tekrar pratiği</strong>
+                      <ul>
+                        {dive.practice.map(item => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="lesson-concept">
+                      <strong>Debug kontrol listesi</strong>
+                      <ul>
+                        {dive.debugChecklist.map(item => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="lesson-concept">
+                      <strong>Bir sonraki seviye</strong>
+                      <p>{dive.stretchGoal}</p>
+                    </div>
+                  </div>
                   <h3>Mini proje görevi</h3>
                   <p>{deep.assignment}</p>
                   <h3>Beklenen çıktı</h3>

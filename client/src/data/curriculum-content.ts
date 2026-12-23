@@ -7,6 +7,12 @@ export type ExtendedLessonContent = {
   successCriteria: string[];
 };
 
+export type LessonDeepDive = {
+  practice: string[];
+  debugChecklist: string[];
+  stretchGoal: string;
+};
+
 /**
  * Her ders için kart özetinden ayrı, uygulamaya dönük öğretim gövdesi.
  * Terimler Epic Games dokümanlarındaki İngilizce adlarıyla korunur.
@@ -306,6 +312,33 @@ export const extendedLessonContent: Record<string, ExtendedLessonContent> = {
     assignment: "Önce coin ve görev listesi içeren v1 save üret, sonra playtime alanı ekleyerek v2'ye geçir. Her iki sürümün load testini ve migration notunu teslim et.",
     successCriteria: ["v1 slot v2 state'e dönüşüyor.", "Yeni alan doğru varsayılanla başlıyor.", "Bozuk slot oyunu kilitlemiyor.", "Version ve migration sonucu loglanıyor."]
   }
+};
+
+export const lessonDeepDive: Record<string, LessonDeepDive> = {
+  "intro-engine": { practice: ["Yeni proje açılışını ve klasör standardını sıfırdan tekrar et.", "PIE, Simulate ve Standalone sonuçlarını aynı notta karşılaştır."], debugChecklist: ["Map kaydedildi mi?", "GameMode ve başlangıç map'i doğru mu?", "PIE'da kayıp asset uyarısı var mı?"], stretchGoal: "Aynı projenin Development ve Shipping ayarlarını karşılaştır." },
+  viewport: { practice: ["Aynı prop setini World ve Local Space ile iki kez hizala.", "Snap kapalı/açık yerleşimin hata payını gözlemle."], debugChecklist: ["Pivot beklenen yerde mi?", "Actor zemine oturuyor mu?", "Transform değerleri tekrar üretilebilir mi?"], stretchGoal: "Tekrarlanan prop'ları bir Blueprint prefab düzenine dönüştür." },
+  actors: { practice: ["Aynı mesh'i üç instance olarak kullan ve yalnızca birini override et.", "Collision görünümünde oyun rotasını kontrol et."], debugChecklist: ["Parent-child ilişkisi doğru mu?", "Instance override class asset'i değiştirmiyor mu?", "Oyuncu duvarın içinden geçiyor mu?"], stretchGoal: "Training room için yeniden kullanılabilir bir modular kit oluştur." },
+  materials: { practice: ["Tek parent'tan ahşap, metal ve boyalı üç instance üret.", "Roughness değerini küçük aralıklarla değiştirip ışık altında gözlemle."], debugChecklist: ["Parameter isimleri benzersiz mi?", "Texture color space doğru mu?", "Material instance parent'a bağlı mı?"], stretchGoal: "Material Function ile ortak bir grunge kontrolü ekle." },
+  lighting: { practice: ["Aynı kamerada gün, gün batımı ve gece preset'leri üret.", "Lumen açık/kapalı frame time değerlerini kaydet."], debugChecklist: ["Exposure sabit mi?", "Gölge yönü tutarlı mı?", "Karanlık alanlarda detay kayboluyor mu?"], stretchGoal: "Lighting Quality seviyelerini hedef platform için profille." },
+  "blueprint-intro": { practice: ["Bir Boolean state'i BeginPlay, input ve Branch ile değiştir.", "Graph'ı soldan sağa okunacak şekilde yeniden düzenle."], debugChecklist: ["Exec pinleri doğru mu?", "Değişken default'u deterministik mi?", "Compile warning var mı?"], stretchGoal: "Aynı davranışı yeniden kullanılabilir Function'a taşı." },
+  input: { practice: ["Aynı Action'ı klavye ve gamepad ile tetikle.", "Started, Triggered ve Completed mesajlarını ayrı ayrı logla."], debugChecklist: ["Mapping Context bir kez mi ekleniyor?", "Value type doğru mu?", "Hold/release davranışı beklenen mi?"], stretchGoal: "Menü ve gameplay için öncelikli iki Mapping Context tasarla." },
+  beginplay: { practice: ["BeginPlay, Construction Script ve Tick mesajlarını aynı Actor'da ayır.", "Timer by Event ile Tick tabanlı davranışı ölç."], debugChecklist: ["Başlangıç state'i her PIE'da aynı mı?", "Tick gereksiz mi?", "Instance override sonucu açıklanabiliyor mu?"], stretchGoal: "Başlangıç akışını Game Instance ve Actor sorumluluklarına böl." },
+  ui: { practice: ["Health, objective ve interaction prompt içeren HUD üret.", "390px ve geniş ekran görünümünü karşılaştır."], debugChecklist: ["Widget tek kez mi ekleniyor?", "Binding her frame çalışıyor mu?", "Focus ve renk kontrastı yeterli mi?"], stretchGoal: "UI güncellemelerini event-driven bir ViewModel akışına taşı." },
+  animation: { practice: ["Speed değerini 0, 150 ve 350 ile test et.", "Idle/Walk/Run geçişlerini farklı yönlerde gözlemle."], debugChecklist: ["Preview Mesh doğru mu?", "Speed güncelleniyor mu?", "Transition rule titreşim üretiyor mu?"], stretchGoal: "Airborne ve turn-in-place state'lerini locomotion'a ekle." },
+  niagara: { practice: ["Spawn rate ve lifetime'ı tek tek değiştirerek yoğunluk eğrisini çıkar.", "Efekti sahnede spawn/destroy eden bir event bağla."], debugChecklist: ["Bounds parçacığı kesiyor mu?", "Material opacity doğru mu?", "Emitter CPU/GPU maliyeti ölçüldü mü?"], stretchGoal: "Expose parameter ile mesafeye göre efekt yoğunluğunu azalt." },
+  audio: { practice: ["Aynı sesi 2D ve 3D olarak karşılaştır.", "Concurrency limitini düşük bir değerle zorla."], debugChecklist: ["Attenuation uzaklıkta azalıyor mu?", "Ses konumdan mı geliyor?", "Spam durumunda ses duvarı oluşuyor mu?"], stretchGoal: "MetaSound parametresini gameplay state ve surface type'a bağla." },
+  ai: { practice: ["Oyuncu görme, görmeme ve yeniden görme akışlarını ayrı test et.", "Blackboard değerlerinin her geçişteki durumunu not et."], debugChecklist: ["Pawn doğru Controller tarafından possessed mı?", "TargetActor temizleniyor mu?", "Move To başarısızlığı görünür mü?"], stretchGoal: "Takip sırasında ses veya ışık gibi ikinci bir duyusal ipucu ekle." },
+  save: { practice: ["Kayıt yok, kayıt var ve bozuk kayıt senaryolarını ayrı dene.", "Load sonrası gameplay ve UI değerlerini birlikte kontrol et."], debugChecklist: ["Slot adı sabit mi?", "Cast başarısızlığı güvenli mi?", "Eksik alan varsayılan alıyor mu?"], stretchGoal: "Birden fazla profil slot'u ve silme/yenileme akışı ekle." },
+  packaging: { practice: ["Development build üretip logları sınıflandır.", "Temiz bir makinede başlangıç map'i ve input'u doğrula."], debugChecklist: ["Map pakete dahil mi?", "Cook uyarıları incelendi mi?", "Shipping'te debug bağımlılığı kaldı mı?"], stretchGoal: "CI üzerinde tekrarlanabilir bir package checklist'i yaz." },
+  optimization: { practice: ["Aynı kamera ve çözünürlükte baseline al.", "Tek değişiklik yapıp Game/Draw/GPU farkını yeniden ölç."], debugChecklist: ["Test koşulları aynı mı?", "Darboğaz CPU mu GPU mu?", "Görsel kalite kaybı ölçüldü mü?"], stretchGoal: "Unreal Insights trace'ini ekip arkadaşının okuyabileceği kısa rapora dönüştür." },
+  "collision-interaction": { practice: ["Kapı, sandık ve dekoru aynı trace channel ile karşılaştır.", "Hedef değişince prompt aç/kapat akışını tekrar et."], debugChecklist: ["Start/End noktaları doğru mu?", "Collision response doğru mu?", "Hit Actor geçerli mi?"], stretchGoal: "Interface tabanlı Interact mesajını Line Trace sonucuna bağla." },
+  "blueprint-functions": { practice: ["CanOpen ve OpenDoor fonksiyonlarını ayrı sorumluluklarla kur.", "Aynı Function'ı iki farklı Actor instance'ında çalıştır."], debugChecklist: ["Input/output pinleri anlamlı mı?", "Gizli global state var mı?", "Pure Function yan etki üretiyor mu?"], stretchGoal: "Function'ları otomatik test edilebilir küçük utility graph'larına ayır." },
+  "blueprint-communication": { practice: ["Kapı ve sandığı aynı Interface ile farklı davranışta çalıştır.", "Dispatcher ile UI ve ses sistemini birbirinden ayır."], debugChecklist: ["Dispatcher bir kez bind mi?", "Interface olmayan hedef güvenli mi?", "Cast zinciri gereksiz mi?"], stretchGoal: "Etkileşim sözleşmesini birden fazla level'da yeniden kullan." },
+  "data-assets": { practice: ["Üç item satırı oluşturup pickup ve UI'da aynı veriyi okut.", "Eksik Row Name ile güvenli fallback'i test et."], debugChecklist: ["Struct alanları tutarlı mı?", "Row Name benzersiz mi?", "Eksik veri oyunu kırıyor mu?"], stretchGoal: "Item kataloğunu Primary Data Asset ve Asset Manager ile büyüt." },
+  "ui-menus": { practice: ["Pause menüsünü mouse, klavye ve gamepad ile bitir.", "Resume sonrası input mode ve focus'un geri geldiğini kontrol et."], debugChecklist: ["İlk focus atanıyor mu?", "Duplicate widget oluşuyor mu?", "Pause state temizleniyor mu?"], stretchGoal: "Ayarlar paneline ses seviyesi ve grafik kalite seçenekleri ekle." },
+  "animation-montages": { practice: ["Montage'u locomotion ile aynı anda test et.", "Notify ile hit ve ses olaylarının kare zamanlarını karşılaştır."], debugChecklist: ["Slot eşleşiyor mu?", "Hasar yalnızca notify penceresinde mi?", "Montage bitince state temiz mi?"], stretchGoal: "Üst gövde slot'u ile hareket ederken saldırı oynat." },
+  "ai-patrol": { practice: ["Üç devriye noktasında rota ve dönüş davranışını test et.", "AI Debugger ile Perception, Path ve Blackboard ekranlarını sırayla incele."], debugChecklist: ["Nav Mesh yeşil mi?", "LastKnownLocation temizleniyor mu?", "Move To sonucu kontrol ediliyor mu?"], stretchGoal: "AI'nın arama süresini gürültü veya alarm state'i ile değiştir." },
+  "save-versioning": { practice: ["Bir v1 slot üret, yeni alan ekle ve v2 migration çalıştır.", "Yarım kalan yazımda ana slotun korunduğunu test et."], debugChecklist: ["SchemaVersion okunuyor mu?", "Bilinmeyen sürüm güvenli mi?", "Geçici slot doğrulanıyor mu?"], stretchGoal: "Migration adımlarını küçük fonksiyonlara ayırıp her sürümü ayrı test et." }
 };
 
 export const defaultExtendedLessonContent: ExtendedLessonContent = {
