@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Check, Clipboard, Flag, Gauge, Rocket, RotateCcw, Sparkles, Target } from "lucide-react";
+import { CalendarDays, Check, Clipboard, Flag, Gauge, Link2, ListFilter, Medal, Rocket, RotateCcw, Sparkles, Target } from "lucide-react";
 
 type Milestone = {
   id: string;
@@ -25,6 +25,10 @@ type StudioTrack = {
 type StudioState = {
   trackId: string;
   projectName: string;
+  status: "fikir" | "uretim" | "playtest" | "hazir";
+  targetDate: string;
+  brief: string;
+  demoUrl: string;
   completed: Record<string, Record<string, boolean>>;
 };
 
@@ -84,7 +88,7 @@ const tracks: StudioTrack[] = [
   },
 ];
 
-const emptyState: StudioState = { trackId: tracks[0].id, projectName: "Yeni Unreal projem", completed: {} };
+const emptyState: StudioState = { trackId: tracks[0].id, projectName: "Yeni Unreal projem", status: "fikir", targetDate: "", brief: "", demoUrl: "", completed: {} };
 
 function loadState(): StudioState {
   if (typeof window === "undefined") return emptyState;
@@ -94,6 +98,10 @@ function loadState(): StudioState {
     return {
       trackId: tracks.some(track => track.id === parsed.trackId) ? parsed.trackId! : emptyState.trackId,
       projectName: parsed.projectName?.trim() || emptyState.projectName,
+      status: parsed.status === "uretim" || parsed.status === "playtest" || parsed.status === "hazir" ? parsed.status : "fikir",
+      targetDate: parsed.targetDate ?? "",
+      brief: parsed.brief ?? "",
+      demoUrl: parsed.demoUrl ?? "",
       completed: parsed.completed ?? {},
     };
   } catch {
@@ -104,11 +112,20 @@ function loadState(): StudioState {
 export function StudioRoadmap({ onOpenLesson }: { onOpenLesson?: (lessonId: string) => void }) {
   const [state, setState] = useState<StudioState>(loadState);
   const [copied, setCopied] = useState(false);
+  const [phaseFilter, setPhaseFilter] = useState("all");
   const activeTrack = tracks.find(track => track.id === state.trackId) ?? tracks[0];
   const completed = state.completed[activeTrack.id] ?? {};
   const completedCount = activeTrack.milestones.filter(item => completed[item.id]).length;
   const progress = Math.round((completedCount / activeTrack.milestones.length) * 100);
   const nextMilestone = activeTrack.milestones.find(item => !completed[item.id]);
+  const phases = [...new Set(activeTrack.milestones.map(item => item.phase))];
+  const visibleMilestones = phaseFilter === "all" ? activeTrack.milestones : activeTrack.milestones.filter(item => item.phase === phaseFilter);
+  const badges = [
+    completedCount >= 1 ? "İlk adım" : null,
+    completedCount >= 3 ? "Sistem kurucu" : null,
+    progress >= 50 ? "Sprint kaptanı" : null,
+    progress === 100 ? "Ship hazır" : null,
+  ].filter(Boolean) as string[];
 
   useEffect(() => {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -118,7 +135,11 @@ export function StudioRoadmap({ onOpenLesson }: { onOpenLesson?: (lessonId: stri
     const lines = [
       `UNREAL ACADEMY STUDIO BRIEF — ${state.projectName}`,
       `Yol: ${activeTrack.title}`,
+      `Durum: ${state.status}`,
+      `Hedef tarih: ${state.targetDate || "Belirlenmedi"}`,
       `Teslim: ${activeTrack.ship}`,
+      `Brief: ${state.brief || "Henüz yazılmadı"}`,
+      `Demo: ${state.demoUrl || "Henüz eklenmedi"}`,
       "",
       ...activeTrack.milestones.map((item, index) => `${index + 1}. ${item.title} — ${item.deliverable}`),
     ];
@@ -203,6 +224,13 @@ export function StudioRoadmap({ onOpenLesson }: { onOpenLesson?: (lessonId: stri
           <input id="studio-project-name" value={state.projectName} onChange={event => setState(current => ({ ...current, projectName: event.target.value }))} maxLength={60} />
           <div className="studio-progress-summary"><Gauge size={15} /><strong>{progress}%</strong><span>{activeTrack.ship}</span></div>
         </div>
+        <div className="studio-meta-grid">
+          <label><span>Proje durumu</span><select value={state.status} onChange={event => setState(current => ({ ...current, status: event.target.value as StudioState["status"] }))}><option value="fikir">Fikir aşamasında</option><option value="uretim">Üretimde</option><option value="playtest">Playtest</option><option value="hazir">Gönderime hazır</option></select></label>
+          <label><span><CalendarDays size={13} /> Hedef tarih</span><input type="date" value={state.targetDate} onChange={event => setState(current => ({ ...current, targetDate: event.target.value }))} /></label>
+          <label><span><Link2 size={13} /> Demo / portfolyo bağlantısı</span><input type="url" placeholder="https://..." value={state.demoUrl} onChange={event => setState(current => ({ ...current, demoUrl: event.target.value }))} /></label>
+        </div>
+        <label className="studio-brief-field"><span>Bu projenin oyuncuya vaadi</span><textarea rows={2} maxLength={220} placeholder="Oyuncu bu deneyimde ne hissedecek veya ne öğrenecek?" value={state.brief} onChange={event => setState(current => ({ ...current, brief: event.target.value }))} /></label>
+        {badges.length > 0 && <div className="studio-badges"><span className="studio-badges-title"><Medal size={14} /> KAZANIMLAR</span>{badges.map(badge => <span className="studio-badge" key={badge}>{badge}</span>)}</div>}
         <div className="studio-progress-track" role="progressbar" aria-label="Studio Mode ilerlemesi" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${progress}%` }} /></div>
 
         {nextMilestone && (
@@ -217,8 +245,13 @@ export function StudioRoadmap({ onOpenLesson }: { onOpenLesson?: (lessonId: stri
         )}
         {!nextMilestone && <div className="studio-complete-banner"><Check size={20} /><div><strong>Vertical slice tamamlandı.</strong><span>Şimdi build'i paylaş, geri bildirim topla ve ikinci iterasyona geç.</span></div></div>}
 
+        <div className="studio-milestone-toolbar">
+          <span><ListFilter size={14} /> Sprint görünümü</span>
+          <select value={phaseFilter} onChange={event => setPhaseFilter(event.target.value)} aria-label="Sprint filtresi"><option value="all">Tüm fazlar</option>{phases.map(phase => <option value={phase} key={phase}>{phase}</option>)}</select>
+          <strong>{visibleMilestones.filter(item => completed[item.id]).length}/{visibleMilestones.length} tamamlandı</strong>
+        </div>
         <div className="studio-milestones">
-          {activeTrack.milestones.map((milestone, index) => {
+          {visibleMilestones.map((milestone, index) => {
             const isDone = Boolean(completed[milestone.id]);
             return (
               <button type="button" key={milestone.id} className={`studio-milestone ${isDone ? "done" : ""}`} onClick={() => toggleMilestone(milestone.id)} aria-pressed={isDone}>
