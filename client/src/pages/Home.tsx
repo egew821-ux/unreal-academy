@@ -2043,7 +2043,12 @@ export default function Home() {
               scrollTo("curriculum");
             }}
           />
-          <StudioRoadmap />
+          <StudioRoadmap
+            onOpenLesson={lessonId => {
+              const lesson = effectiveLessons.find(item => item.id === lessonId);
+              if (lesson) openLesson(lesson);
+            }}
+          />
           <StudentTools
             lessons={effectiveLessons}
             selectedLessonId={selectedLesson?.id}

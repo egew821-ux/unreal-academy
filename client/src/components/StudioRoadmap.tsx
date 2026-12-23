@@ -7,6 +7,8 @@ type Milestone = {
   title: string;
   detail: string;
   deliverable: string;
+  lessonId?: string;
+  lessonTitle?: string;
 };
 
 type StudioTrack = {
@@ -39,11 +41,11 @@ const tracks: StudioTrack[] = [
     ship: "Oynanabilir vertical slice + kısa tasarım dokümanı",
     milestones: [
       { id: "h-brief", phase: "01 · Vizyon", title: "Oyuncu deneyimini kilitle", detail: "Tek cümlelik korku vaadini, oyuncunun hedefini ve başarısızlık hissini yaz.", deliverable: "One-page game brief" },
-      { id: "h-blockout", phase: "02 · Blockout", title: "Training Room blockout", detail: "Giriş, kilitli kapı, alternatif rota ve final odasından oluşan küçük bir map kur.", deliverable: "PIE blockout map" },
-      { id: "h-interaction", phase: "03 · Gameplay", title: "Etkileşim omurgası", detail: "Line Trace + Blueprint Interface ile kapı, anahtar ve not etkileşimlerini bağla.", deliverable: "Interactable kit" },
-      { id: "h-atmosphere", phase: "04 · Atmosfer", title: "Işık ve ses gerilimi", detail: "Üç ışık durumu, konumsal ses ve oyuncu yaklaşınca tetiklenen tek bir korku anı üret.", deliverable: "Atmosphere pass" },
-      { id: "h-threat", phase: "05 · Tehdit", title: "AI takip ve kayıp", detail: "AI oyuncuyu görsün, son konumu arasın ve bulamayınca devriyeye dönsün.", deliverable: "Threat behavior" },
-      { id: "h-polish", phase: "06 · Teslim", title: "15 dakikalık akış testi", detail: "Yeni bir oyuncunun yönlendirme almadan akışı tamamlayabildiğini gözlemle ve üç iyileştirme uygula.", deliverable: "Playable build + test notes" },
+      { id: "h-blockout", phase: "02 · Blockout", title: "Training Room blockout", detail: "Giriş, kilitli kapı, alternatif rota ve final odasından oluşan küçük bir map kur.", deliverable: "PIE blockout map", lessonId: "actors", lessonTitle: "Actor yerleştirme ve transform" },
+      { id: "h-interaction", phase: "03 · Gameplay", title: "Etkileşim omurgası", detail: "Line Trace + Blueprint Interface ile kapı, anahtar ve not etkileşimlerini bağla.", deliverable: "Interactable kit", lessonId: "blueprint-intro", lessonTitle: "Blueprint nedir?" },
+      { id: "h-atmosphere", phase: "04 · Atmosfer", title: "Işık ve ses gerilimi", detail: "Üç ışık durumu, konumsal ses ve oyuncu yaklaşınca tetiklenen tek bir korku anı üret.", deliverable: "Atmosphere pass", lessonId: "lighting", lessonTitle: "Lighting ve Lumen temelleri" },
+      { id: "h-threat", phase: "05 · Tehdit", title: "AI takip ve kayıp", detail: "AI oyuncuyu görsün, son konumu arasın ve bulamayınca devriyeye dönsün.", deliverable: "Threat behavior", lessonId: "ai", lessonTitle: "AI Perception ve Behavior Tree" },
+      { id: "h-polish", phase: "06 · Teslim", title: "15 dakikalık akış testi", detail: "Yeni bir oyuncunun yönlendirme almadan akışı tamamlayabildiğini gözlemle ve üç iyileştirme uygula.", deliverable: "Playable build + test notes", lessonId: "packaging", lessonTitle: "Packaging ve platform ayarları" },
     ],
   },
   {
@@ -56,11 +58,11 @@ const tracks: StudioTrack[] = [
     ship: "Tekrar oynanabilir arcade prototipi",
     milestones: [
       { id: "a-loop", phase: "01 · Core Loop", title: "30 saniyelik eğlence", detail: "Oyuncunun hareket ettiği, hedef topladığı ve süre/tehlike baskısı yaşadığı çekirdek döngüyü kağıtta tanımla.", deliverable: "Core loop diagram" },
-      { id: "a-input", phase: "02 · Kontrol", title: "Input sözleşmesi", detail: "Move, Dash ve Interact Action'larını klavye/gamepad ile bağla; gereksiz Tick kullanma.", deliverable: "Input map + test matrix" },
-      { id: "a-score", phase: "03 · Sistem", title: "Skor ve wave yönetimi", detail: "Skor, combo ve wave state'lerini tek bir Blueprint yöneticisinde topla.", deliverable: "Score manager" },
-      { id: "a-ui", phase: "04 · Feedback", title: "Okunabilir HUD", detail: "Skor, süre, combo ve wave bilgisini event-driven UI ile güncelle.", deliverable: "Playable HUD" },
-      { id: "a-save", phase: "05 · Meta", title: "En yüksek skor kaydı", detail: "Yeni rekoru güvenli slot'a yaz, kayıt yoksa varsayılan state ile başla.", deliverable: "Save/load flow" },
-      { id: "a-ship", phase: "06 · Teslim", title: "Build ve oyuncu testi", detail: "Temiz bir makinede build'i aç, üç gözlemciyle ilk 60 saniyeyi test et.", deliverable: "Development build + notes" },
+      { id: "a-input", phase: "02 · Kontrol", title: "Input sözleşmesi", detail: "Move, Dash ve Interact Action'larını klavye/gamepad ile bağla; gereksiz Tick kullanma.", deliverable: "Input map + test matrix", lessonId: "input", lessonTitle: "Enhanced Input ile oyuncu kontrolü" },
+      { id: "a-score", phase: "03 · Sistem", title: "Skor ve wave yönetimi", detail: "Skor, combo ve wave state'lerini tek bir Blueprint yöneticisinde topla.", deliverable: "Score manager", lessonId: "blueprint-intro", lessonTitle: "Blueprint nedir?" },
+      { id: "a-ui", phase: "04 · Feedback", title: "Okunabilir HUD", detail: "Skor, süre, combo ve wave bilgisini event-driven UI ile güncelle.", deliverable: "Playable HUD", lessonId: "ui", lessonTitle: "UMG ile temel kullanıcı arayüzü" },
+      { id: "a-save", phase: "05 · Meta", title: "En yüksek skor kaydı", detail: "Yeni rekoru güvenli slot'a yaz, kayıt yoksa varsayılan state ile başla.", deliverable: "Save/load flow", lessonId: "save", lessonTitle: "Save Game ile ilerleme kaydı" },
+      { id: "a-ship", phase: "06 · Teslim", title: "Build ve oyuncu testi", detail: "Temiz bir makinede build'i aç, üç gözlemciyle ilk 60 saniyeyi test et.", deliverable: "Development build + notes", lessonId: "packaging", lessonTitle: "Packaging ve platform ayarları" },
     ],
   },
   {
@@ -73,11 +75,11 @@ const tracks: StudioTrack[] = [
     ship: "Portfolyo kalitesinde çevre sahnesi + breakdown",
     milestones: [
       { id: "e-reference", phase: "01 · Yön", title: "Reference board", detail: "Renk, ölçek, yüzey ve hikâye referanslarını tek bir görsel hedefte topla.", deliverable: "Reference board" },
-      { id: "e-kit", phase: "02 · Kit", title: "Modular asset ailesi", detail: "Duvar, zemin, kolon ve trim parçalarını grid/snap kuralıyla üret.", deliverable: "Modular kit" },
-      { id: "e-material", phase: "03 · Yüzey", title: "Material instance dili", detail: "Tek parent materyalden en az dört yüzey varyasyonu oluştur ve parametreleri adlandır.", deliverable: "Material library" },
-      { id: "e-light", phase: "04 · Işık", title: "Hero composition", detail: "Kamerayı, key/fill/rim ışığı ve Lumen yansımalarını tek bir odak noktası etrafında kur.", deliverable: "Lighting pass" },
-      { id: "e-vfx", phase: "05 · Yaşam", title: "Hareketli detay", detail: "Sis, kıvılcım veya hologram gibi tek bir Niagara sistemini performans sınırıyla ekle.", deliverable: "VFX pass" },
-      { id: "e-breakdown", phase: "06 · Teslim", title: "Breakdown ve sunum", detail: "Final görüntüsü, wireframe/kit görünümü ve kısa teknik açıklamayı birlikte hazırla.", deliverable: "Portfolio package" },
+      { id: "e-kit", phase: "02 · Kit", title: "Modular asset ailesi", detail: "Duvar, zemin, kolon ve trim parçalarını grid/snap kuralıyla üret.", deliverable: "Modular kit", lessonId: "actors", lessonTitle: "Actor yerleştirme ve transform" },
+      { id: "e-material", phase: "03 · Yüzey", title: "Material instance dili", detail: "Tek parent materyalden en az dört yüzey varyasyonu oluştur ve parametreleri adlandır.", deliverable: "Material library", lessonId: "materials", lessonTitle: "Material Editor'a giriş" },
+      { id: "e-light", phase: "04 · Işık", title: "Hero composition", detail: "Kamerayı, key/fill/rim ışığı ve Lumen yansımalarını tek bir odak noktası etrafında kur.", deliverable: "Lighting pass", lessonId: "lighting", lessonTitle: "Lighting ve Lumen temelleri" },
+      { id: "e-vfx", phase: "05 · Yaşam", title: "Hareketli detay", detail: "Sis, kıvılcım veya hologram gibi tek bir Niagara sistemini performans sınırıyla ekle.", deliverable: "VFX pass", lessonId: "niagara", lessonTitle: "Niagara ile parçacık efektleri" },
+      { id: "e-breakdown", phase: "06 · Teslim", title: "Breakdown ve sunum", detail: "Final görüntüsü, wireframe/kit görünümü ve kısa teknik açıklamayı birlikte hazırla.", deliverable: "Portfolio package", lessonId: "packaging", lessonTitle: "Packaging ve platform ayarları" },
     ],
   },
 ];
@@ -99,7 +101,7 @@ function loadState(): StudioState {
   }
 }
 
-export function StudioRoadmap() {
+export function StudioRoadmap({ onOpenLesson }: { onOpenLesson?: (lessonId: string) => void }) {
   const [state, setState] = useState<StudioState>(loadState);
   const [copied, setCopied] = useState(false);
   const activeTrack = tracks.find(track => track.id === state.trackId) ?? tracks[0];
@@ -207,7 +209,10 @@ export function StudioRoadmap() {
           <div className="studio-next-mission">
             <div className="studio-next-icon"><Flag size={18} /></div>
             <div><span className="eyebrow">SIRADAKİ MİSYON · {nextMilestone.phase}</span><strong>{nextMilestone.title}</strong><p>{nextMilestone.detail}</p></div>
-            <span className="studio-deliverable">{nextMilestone.deliverable}</span>
+            <div className="studio-next-actions">
+              <span className="studio-deliverable">{nextMilestone.deliverable}</span>
+              {nextMilestone.lessonId && onOpenLesson && <button type="button" className="studio-lesson-button" onClick={() => onOpenLesson(nextMilestone.lessonId!)}>Dersi aç</button>}
+            </div>
           </div>
         )}
         {!nextMilestone && <div className="studio-complete-banner"><Check size={20} /><div><strong>Vertical slice tamamlandı.</strong><span>Şimdi build'i paylaş, geri bildirim topla ve ikinci iterasyona geç.</span></div></div>}
