@@ -1,0 +1,222 @@
+export type ExtendedLessonContent = {
+  summary: string;
+  concepts: { term: string; explanation: string }[];
+  workflow: string[];
+  checkpoints: string[];
+  assignment: string;
+  successCriteria: string[];
+};
+
+/**
+ * Her ders için kart özetinden ayrı, uygulamaya dönük öğretim gövdesi.
+ * Terimler Epic Games dokümanlarındaki İngilizce adlarıyla korunur.
+ */
+export const extendedLessonContent: Record<string, ExtendedLessonContent> = {
+  "intro-engine": {
+    summary: "Bu derste Unreal Editor'ı yalnızca tanımayacak, ilk projenin dosya–level–Actor ilişkisini kurup çalışan bir PIE döngüsüyle doğrulayacaksın.",
+    concepts: [
+      { term: "Project", explanation: "Ayarlar, asset'ler, haritalar ve kaynak kodu için ortak çalışma alanıdır. Proje klasörünü taşımadan önce Unreal Editor'ı kapatmak ve düzenli bir klasör standardı kullanmak önemlidir." },
+      { term: "Level / Map", explanation: "Oyunun oynanan veya düzenlenen dünyasıdır. Actor'lar level içinde yaşar; birden fazla map menü, oyun alanı ve test sahnesi olarak ayrılabilir." },
+      { term: "PIE (Play In Editor)", explanation: "Editörden çıkmadan oyunun çalışma zamanını simüle eder. Editör görünümünde doğru duran bir sistemin gerçek runtime davranışını kontrol etmek için temel test döngüsüdür." }
+    ],
+    workflow: [
+      "Games > Third Person şablonuyla Blueprint projesi oluştur; proje adında boşluk ve özel karakter kullanma.",
+      "Content Drawer içinde Maps, Blueprints, Materials ve UI klasörlerini oluştur; asset'leri tek bir klasöre yığma.",
+      "World Outliner'da başlangıç Actor'larını seçerek Details panelindeki transform ve component bilgilerini incele.",
+      "Play, Simulate ve Stop arasındaki farkı test et; PIE sırasında yapılan geçici değişikliklerin kalıcı olmadığını gözlemle.",
+      "Projeyi kapatıp yeniden açarak map'in, klasörlerin ve başlangıç ayarlarının korunduğunu doğrula."
+    ],
+    checkpoints: ["Project Browser'da doğru hedef platformu seçebiliyorum.", "Bir asset'in Content Browser'daki yolunu açıklayabiliyorum.", "PIE ile açılan karakteri hareket ettirebiliyor ve oyunu durdurabiliyorum.", "Editor state ile runtime state arasındaki farkı biliyorum."],
+    assignment: "Kendi proje adınla küçük bir test map'i oluştur. Map'e üç Static Mesh ve bir ışık yerleştir, sonra PIE ekran görüntüsünü ve Content klasör ağacını teslim notuna ekle.",
+    successCriteria: ["Proje yeniden açıldığında map doğru yükleniyor.", "Outliner'da anlamlı isimlendirme ve klasörleme var.", "PIE sırasında kamera/karakter çalışıyor.", "Content klasörlerinde yinelenen veya kayıp asset yok."]
+  },
+  viewport: {
+    summary: "Viewport'u bir kamera gibi değil, sahne düzenleme aracı gibi kullanmayı öğreneceksin: seçim, odaklanma, transform uzayı, snapping ve görünüm kontrolü aynı çalışma rutininin parçalarıdır.",
+    concepts: [
+      { term: "Perspective / Orthographic", explanation: "Perspective derinliği ve kamera hissini gösterir; Orthographic görünüm ölçüm ve hizalama için perspektif bozulmasını kaldırır." },
+      { term: "Transform Gizmo", explanation: "Translate, Rotate ve Scale modlarını eksen bazında uygular. World Space dünya eksenlerini, Local Space Actor'ın kendi eksenlerini kullanır." },
+      { term: "Snapping", explanation: "Actor'ları grid, dönüş açısı veya ölçek adımlarına oturtur. Tekrarlanabilir level design için rastgele sürüklemeden daha güvenilirdir." }
+    ],
+    workflow: ["Sağ tık + WASD ile viewport kamerasını hareket ettir ve mouse wheel ile hızını değiştir.", "Bir Actor seç, F ile odaklan; ardından Alt + sol mouse ile orbit ve orta mouse ile pan dene.", "W/E/R kısayollarıyla Translate/Rotate/Scale modlarını değiştir.", "Grid, Rotation ve Scale snapping değerlerini değiştirip aynı Actor'ın sonuçlarını karşılaştır.", "World/Local Space ve Pivot/Center seçeneklerini kullanarak bir prop grubunu hizala."],
+    checkpoints: ["Seçili Actor'a kaybolmadan geri dönebiliyorum.", "World ve Local eksenlerinin ne zaman kullanılacağını açıklayabiliyorum.", "Snapping ile iki prop'u aynı hizada yerleştirebiliyorum.", "Viewport gizmo değişikliğini Details panelindeki değerle kontrol ediyorum."],
+    assignment: "Üç kutu ve iki silindirden oluşan küçük bir platform düzenle. Aynı grid ve rotation snapping ayarlarıyla tekrar edilebilir bir pattern oluştur.",
+    successCriteria: ["Objeler zemine gömülmüyor veya havada kalmıyor.", "Aynı ölçüdeki objeler aynı grid'e hizalı.", "Transform değerleri Details panelinde okunabilir.", "Sahne farklı viewport açılarında anlaşılabilir görünüyor."]
+  },
+  actors: {
+    summary: "Actor'ı yalnızca sahneye bırakılan model olarak değil, component'lerden oluşan ve runtime'da davranış kazanabilen bir temel sınıf olarak ele alacaksın.",
+    concepts: [
+      { term: "Actor", explanation: "Level'e yerleştirilebilen temel nesnedir. Static Mesh, Light, Camera ve Blueprint class'ları Actor ailesinin farklı kullanım biçimleridir." },
+      { term: "Component", explanation: "Actor'a işlev veya görünüm ekleyen parçadır. Bir Static Mesh Component görsel temsil sağlarken Collision veya Audio Component farklı sorumluluk taşır." },
+      { term: "Instance", explanation: "Aynı class veya asset'in level içindeki örneğidir. Class'taki ortak değişiklikler ile instance override'larının farkını takip etmek gerekir." }
+    ],
+    workflow: ["Place Actors panelinden temel mesh'ler ekle ve her birine Mesh_Floor_A, Mesh_Wall_A gibi anlamlı ad ver.", "Details > Transform altında Location, Rotation ve Scale değerlerini tablo gibi düzenle.", "Duplicate ile tekrar eden parçalar oluştur; Alt sürükleme ile kopya davranışını karşılaştır.", "Collision görünümünü test et; oyuncunun mesh'in içinden geçip geçmediğini PIE'da kontrol et.", "World Outliner'da klasörler ve parent-child ilişkileriyle sahneyi okunabilir tut."],
+    checkpoints: ["Actor ile asset arasındaki farkı anlatabiliyorum.", "Bir Actor'a component ekleyip Details panelinden düzenleyebiliyorum.", "Instance override'ın class asset'ini değiştirmediğini biliyorum.", "Collision sorununu yalnızca görünüşe bakarak değil PIE ile test ediyorum."],
+    assignment: "Bir 'training_room' sahnesi kur: zemin, iki duvar, kapı boşluğu, üç dekor prop. Her Actor'ı isimlendir ve collision'ı oyuncu hareketiyle test et.",
+    successCriteria: ["Oyuncu zemin üzerinde kalıyor.", "Duvar ve dekor collision sonuçları beklenen gibi.", "Outliner'da en az üç mantıklı klasör var.", "Transform değerleri tekrar üretilebilir biçimde kaydedilmiş."]
+  },
+  materials: {
+    summary: "PBR Material mantığını okuyacak, Material Parent ile Material Instance sorumluluklarını ayıracak ve bir yüzeyi parametrelerle yeniden kullanacaksın.",
+    concepts: [
+      { term: "PBR", explanation: "Physically Based Rendering, yüzeyin ışıkla fiziksel olarak tutarlı tepki vermesini hedefler. Base Color rengi; Metallic metalik davranışı; Roughness yansımanın dağınıklığını belirler." },
+      { term: "Material Parent", explanation: "Grafiğin ve ortak kuralların bulunduğu ana materyaldir. Karmaşık graph'ı tek tek mesh'lerde tekrarlamak yerine burada tutmak daha sürdürülebilirdir." },
+      { term: "Material Instance", explanation: "Parent graph'ını yeniden compile etmeden açığa çıkarılmış parameter değerlerini değiştirir. Renk varyasyonları ve sanatçı iterasyonu için verimlidir." }
+    ],
+    workflow: ["Material oluştur, Shading Model ve Blend Mode ayarlarının yüzey amacına uygun olduğunu kontrol et.", "Constant3Vector'ı Base Color'a bağla; Metallic'i metal olmayan yüzeylerde 0'a yakın tut.", "Scalar Parameter ile Roughness, Vector Parameter ile renk tanımla.", "Material Instance oluşturup aynı mesh üzerinde iki farklı görünüm üret.", "Material Editor preview küresindeki sonucu sahne ışığı altında da test et."],
+    checkpoints: ["Base Color, Metallic ve Roughness farkını örnekle açıklayabiliyorum.", "Parent graph ile Instance parametresini karıştırmıyorum.", "Blend Mode değişiminin şeffaflık ve maliyete etkisini biliyorum.", "Material'ı sahnede farklı ışık açılarında değerlendiriyorum."],
+    assignment: "Ahşap, metal ve boyalı yüzey için tek bir parent materyal ailesi kur. En az üç instance üret ve her birinde parametrelerin neden farklı olduğunu yaz.",
+    successCriteria: ["Üç instance aynı parent'ı kullanıyor.", "Parameter isimleri anlaşılır.", "Yüzeyler ışık altında ayırt edilebilir.", "Şeffaflık gerekiyorsa Blend Mode bilinçli seçilmiş."]
+  },
+  lighting: {
+    summary: "Lighting çalışmasında amaç yalnızca sahneyi aydınlatmak değil; ışık türü, yön, exposure, reflection ve performans arasındaki ilişkiyi ölçerek görsel bir karar vermektir.",
+    concepts: [
+      { term: "Directional Light", explanation: "Uzak bir güneş gibi paralel ışın üretir; yönü ve açısı gölge yönünü belirler. Dış mekân başlangıç aydınlatmasında sık kullanılır." },
+      { term: "Lumen", explanation: "UE5'in dinamik global illumination ve reflection çözümüdür. Sahne veya ışık değişimlerine hızlı tepki verir; hedef platform maliyeti ayrıca ölçülmelidir." },
+      { term: "Exposure", explanation: "Kameranın algıladığı parlaklık aralığını etkiler. Yanlış exposure'ı ışık yoğunluğunu rastgele artırarak telafi etmek renk ve gölge dengesini bozar." }
+    ],
+    workflow: ["Directional Light, Sky Atmosphere ve gerekirse Sky Light ekleyerek gün ışığı temeli oluştur.", "Project Settings ve post-process ayarlarında Lumen GI/reflections seçimini kontrol et.", "Bir key light, fill light ve rim light düzeniyle okunabilir bir hero prop oluştur.", "Exposure compensation'ı sabitle; sonra yalnızca ışık yoğunluğu ve rengiyle karşılaştırma yap.", "Lumen açık/kapalı ve farklı kalite ayarlarında görüntü ile frame time farkını not et."],
+    checkpoints: ["Key/fill/rim ışık rollerini ayırabiliyorum.", "Lumen'ın dinamik tepki sağladığını ama ücretsiz performans olmadığını biliyorum.", "Gölge yönünü ışık rotasyonuyla kontrol edebiliyorum.", "Görüntü kalitesi ile frame time arasında ölçüme dayalı seçim yapıyorum."],
+    assignment: "Aynı sahnenin gün, gün batımı ve korku atmosferi olmak üzere üç lighting varyantını üret. Her varyant için ışık ayarlarını ve gözlemlediğin performansı kaydet.",
+    successCriteria: ["Hero prop her varyantta okunabilir.", "Gölge yönleri tutarlı.", "Exposure ile renk dengesizliği oluşmuyor.", "En az bir ölçüm veya karşılaştırma notu var."]
+  },
+  "blueprint-intro": {
+    summary: "Blueprint graph'ını node koleksiyonu olarak değil, execution akışı ile data akışının birlikte çalıştığı görsel bir program olarak okuyacaksın.",
+    concepts: [
+      { term: "Blueprint Class", explanation: "Bir Actor, Pawn veya Component davranışını görsel olarak tanımlayan class'tır. Level Blueprint'e göre yeniden kullanılabilir ve test edilebilir bir yapı sunar." },
+      { term: "Execution Pin", explanation: "Beyaz kablo, node'ların hangi sırayla çalışacağını taşır. Data pinleri ise değer taşır; ikisini bağlamak aynı anlama gelmez." },
+      { term: "Variable", explanation: "State tutar. Get değeri okur, Set değeri değiştirir. Public/Instance Editable gibi erişim ayarları class dışından nasıl düzenlenebileceğini belirler." }
+    ],
+    workflow: ["Actor Blueprint oluştur, Components paneline Static Mesh ekle ve root component ilişkisini incele.", "Event BeginPlay'den Print String'e execution kablosu bağla; Compile ve PIE ile doğrula.", "Boolean ve Float değişken oluştur, default değer ver; Get/Set düğümlerini bağla.", "Branch ile Boolean state'e göre iki farklı Print String sonucu üret.", "Tekrarlanan akışı Function içine al ve input/output pinleriyle sadeleştir."],
+    checkpoints: ["Level Blueprint ile Actor Blueprint kullanım amacını ayırabiliyorum.", "Exec ve data pinlerini doğru bağlıyorum.", "Compile hatasını runtime testinden önce fark ediyorum.", "Bir değişkenin default, instance ve runtime değerlerini ayırabiliyorum."],
+    assignment: "BP_ToggleLight adlı Actor Blueprint oluştur. E tuşu daha sonra eklenecek şekilde, şimdilik BeginPlay ve bir Boolean state ile iki farklı debug mesajı üret.",
+    successCriteria: ["Graph soldan sağa okunabilir.", "Değişken isimleri anlamlı.", "Branch iki sonucu da test edilebilir.", "Compile ve PIE hatasız çalışıyor."]
+  },
+  input: {
+    summary: "Enhanced Input ile fiziksel cihaz tuşlarını doğrudan gameplay koduna gömmek yerine Action ve Mapping Context katmanlarıyla esnek bir kontrol sistemi kuracaksın.",
+    concepts: [
+      { term: "Input Action", explanation: "Oyuncunun niyetini temsil eder: Move, Look, Jump veya Interact. Klavye ve gamepad gibi cihazlardan bağımsız bir gameplay sözleşmesidir." },
+      { term: "Input Mapping Context", explanation: "Action'ların fiziksel tuşlarla eşleşmesini ve önceliğini taşır. Menü ve gameplay için farklı context'ler etkinleştirilebilir." },
+      { term: "Trigger / Modifier", explanation: "Trigger aksiyonun ne zaman etkinleşeceğini, Modifier ise gelen değerin nasıl dönüştürüleceğini belirler." }
+    ],
+    workflow: ["IA_Move, IA_Look ve IA_Interact Input Action asset'lerini uygun value type ile oluştur.", "IMC_Player içinde klavye ve gamepad eşleşmeleri tanımla; aynı Action'a birden fazla key ekle.", "BeginPlay veya uygun local player başlangıcında Mapping Context'i ekle.", "Started, Triggered ve Completed event'lerini farklı kullanım amaçlarıyla test et.", "Gamepad dead zone ve modifier değerlerini değiştirerek edge case davranışını gözlemle."],
+    checkpoints: ["Action ile fiziksel key mapping farkını açıklayabiliyorum.", "Context'in runtime'da eklenmediğinde neden event'in çalışmadığını biliyorum.", "Hold, press ve release davranışlarını ayırıyorum.", "Klavye ve gamepad'i aynı gameplay event'ine bağlayabiliyorum."],
+    assignment: "Interact sistemi prototipi oluştur: E ve gamepad face button aynı IA_Interact Action'ını tetiklesin; ekranda 'Etkileşim algılandı' mesajı göster.",
+    successCriteria: ["İki cihaz aynı event'e ulaşıyor.", "Mapping Context yalnızca bir kez ekleniyor.", "Started/Completed davranışı tutarlı.", "Input yokken sistem gereksiz Tick kullanmıyor."]
+  },
+  beginplay: {
+    summary: "Runtime başlangıcını deterministik kurmayı, değişkenleri doğru yerde başlatmayı ve BeginPlay ile her frame çalışan Tick'i birbirine karıştırmamayı öğreneceksin.",
+    concepts: [
+      { term: "BeginPlay", explanation: "Actor veya component oyun dünyasında başladığında tetiklenir. Referans alma, başlangıç state'i kurma ve ilk UI hazırlığı için uygundur." },
+      { term: "Construction Script", explanation: "Editor'da instance değiştiğinde de çalışabilir; görsel önizleme ve construction-time kurulum için kullanılır, runtime başlangıcıyla aynı şey değildir." },
+      { term: "Tick", explanation: "Her frame çalışabilir ve pahalı işlemler için risklidir. Sürekli ölçüm veya zaman tabanlı davranış gerekmedikçe event/timer tercih edilmelidir." }
+    ],
+    workflow: ["IsReady, Health ve InteractionCount değişkenlerini oluştur; default değerleri bilinçli seç.", "BeginPlay'de state'i kur, Print String ile yalnızca bir kez çalıştığını doğrula.", "Bir Branch ile IsReady true/false akışlarını ayır.", "Tick yerine Timer by Event veya input event ile tekrarlanan davranışı karşılaştır.", "Editor'da instance override yaptığında runtime default ile farkı test et."],
+    checkpoints: ["BeginPlay, Construction Script ve Tick farkını açıklayabiliyorum.", "State başlangıç değerlerini tek yerde kuruyorum.", "Branch koşulunu debug mesajıyla doğruluyorum.", "Sürekli çalışan akışın maliyetini sorguluyorum."],
+    assignment: "Hazır olma state'i olan bir kapı kontrolcüsü kur. BeginPlay'de kapı kapalı başlasın; bir debug input ile hazır/kapalı durumunu değiştir ve Branch sonucu yazdır.",
+    successCriteria: ["Başlangıç state'i her PIE oturumunda deterministik.", "Event akışı tek seferlik işlemleri tekrar etmiyor.", "Değişken isimleri ve default değerler açıklanabilir.", "Tick gereksiz yere kullanılmıyor."]
+  },
+  ui: {
+    summary: "UMG ile yalnızca ekrana widget koymayacak, oyun verisini UI'ya taşıyan temiz bir Widget Blueprint akışı ve temel menü etkileşimi kuracaksın.",
+    concepts: [
+      { term: "Widget Blueprint", explanation: "UI hiyerarşisini ve widget'a ait görsel/etkileşim mantığını tanımlar. Canvas, Overlay, Size Box ve diğer container'lar yerleşimi düzenler." },
+      { term: "Create Widget / Add to Viewport", explanation: "Create Widget instance üretir; Add to Viewport onu görünür katmana ekler. Birini yapıp diğerini unutmak sık görülen hatadır." },
+      { term: "Binding ve Event", explanation: "Binding değeri sık okuyabilir; event tabanlı güncelleme yalnızca veri değiştiğinde çalıştığı için çoğu gameplay UI'sında daha kontrollüdür." }
+    ],
+    workflow: ["WBP_HUD oluştur; root Canvas yerine gerektiğinde Overlay/Size Box ile responsive hiyerarşi kur.", "Health Progress Bar, objective Text ve etkileşim prompt'u ekle.", "Player Controller veya HUD başlangıcında Create Widget ile instance üretip Add to Viewport çağır.", "Bir custom event ile Health değerini güncelle; binding ve event tabanlı yaklaşımı karşılaştır.", "DPI scaling ve farklı ekran oranlarında anchor/size davranışını test et."],
+    checkpoints: ["Widget instance ile Widget class farkını biliyorum.", "UI'nın gameplay actor'ına doğrudan bağımlılığını azaltabiliyorum.", "Binding'in her frame maliyetini değerlendirebiliyorum.", "Klavyeyle menü butonlarına erişimi test ediyorum."],
+    assignment: "Can, görev metni ve 'Devam et' butonu içeren bir HUD oluştur. Can değiştiğinde yalnızca ilgili widget güncellensin; 390px genişlikte taşma yapmasın.",
+    successCriteria: ["Widget PIE'da bir kez ekleniyor.", "Can değeri değişince progress bar doğru güncelleniyor.", "Metin okunabilir ve ekran dışına taşmıyor.", "Buton hover/focus/click durumları ayırt edilebilir."]
+  },
+  animation: {
+    summary: "Animation Blueprint içinde karakter hızını gameplay'den okuyup State Machine ve Blend Space ile idle/walk/run geçişlerine dönüştüreceksin.",
+    concepts: [
+      { term: "AnimGraph", explanation: "Pose'ların ve animasyon düğümlerinin runtime'da birleştirildiği graph'tır. State Machine çıktısı burada karakterin final pozuna bağlanır." },
+      { term: "State Machine", explanation: "Idle, Walk ve Run gibi durumları ve bu durumlar arasındaki geçiş koşullarını düzenler." },
+      { term: "Blend Space", explanation: "Speed gibi sürekli bir değeri animasyonlar arasında yumuşak geçişe çevirir; ani state kesilmelerini azaltır." }
+    ],
+    workflow: ["Skeletal Mesh'e uygun Animation Blueprint oluştur ve Preview Mesh'i kontrol et.", "Event Graph'ta Try Get Pawn Owner üzerinden karakter hızını al.", "Velocity'den Vector Length üret; Speed değişkenini güncelle.", "Idle/Locomotion State Machine kur ve Speed eşiklerini transition rule olarak tanımla.", "Turn, jump ve air state'lerini eklemeden önce temel locomotion'ı PIE'da sabitle."],
+    checkpoints: ["Skeletal Mesh ile Animation Blueprint eşleşmesini kontrol ediyorum.", "Speed'in world velocity'den türetildiğini açıklayabiliyorum.", "Transition rule'ların neden bir eşik kullandığını biliyorum.", "Animasyon titremesini hız, root motion ve update sıklığıyla araştırıyorum."],
+    assignment: "Idle–Walk–Run locomotion sistemi kur. Speed 0, 150 ve 350 civarında üç pozun geçişini kaydet; karakter dururken ayak kaymasını gözlemle.",
+    successCriteria: ["Preview ve PIE aynı temel davranışı gösteriyor.", "Geçişler keskin değil, kontrollü.", "Speed değeri debug edilebilir.", "Yanlış skeleton veya boş pose hatası yok."]
+  },
+  niagara: {
+    summary: "Niagara'da emitter ve system ayrımını anlayıp basit bir kıvılcım/duman efektini spawn, lifetime, material ve parametrelerle kontrol edeceksin.",
+    concepts: [
+      { term: "Emitter", explanation: "Parçacıkların spawn, update ve render davranışını tanımlayan modüler parçadır." },
+      { term: "Niagara System", explanation: "Bir veya daha fazla emitter'ı bir araya getirir; sahnede tetiklenen asıl efekt asset'idir." },
+      { term: "Bounds", explanation: "Efektin görünür kabul edilen hacmini tanımlar. Çok küçük bounds parçacığı erken keser; çok büyük bounds performans maliyetini artırabilir." }
+    ],
+    workflow: ["Yeni Niagara System oluştur ve hazır bir emitter'ı incele; her module'ün spawn/update/render aşamasını ayır.", "Spawn Rate, Lifetime, Initial Size ve Initial Velocity değerlerini tek tek değiştir.", "Sprite Renderer material'ını düzenle; renk ve opacity'nin parçacık ömrüyle ilişkisini kur.", "Expose Parameters ile sanatçı ayarlarını system seviyesine çıkar.", "Efekti Actor component ve Blueprint event üzerinden spawn/destroy ederek test et."],
+    checkpoints: ["Emitter ile System farkını açıklayabiliyorum.", "Spawn rate ile particle lifetime'ın toplam yoğunluğu nasıl etkilediğini biliyorum.", "Material ve renderer ayarlarının görünüşe etkisini izliyorum.", "Bounds ve GPU/CPU maliyeti arasındaki ilişkiyi sorguluyorum."],
+    assignment: "Oyuncu yaklaştığında görünen küçük bir kamp ateşi efekti üret. Alev rengi, spawn rate ve lifetime parametrelerini system dışından ayarlanabilir yap.",
+    successCriteria: ["Efekt spawn ve destroy edilebiliyor.", "Parametreler yeniden compile etmeden test ediliyor.", "Parçacıklar kameradan gereksiz uzakta çalışmıyor.", "Bounds parçacıkları kesmiyor."]
+  },
+  audio: {
+    summary: "Ses tasarımında asset'i oynatmanın ötesine geçip konum, attenuation, concurrency ve MetaSounds parametreleriyle kontrollü bir runtime ses olayı kuracaksın.",
+    concepts: [
+      { term: "Sound Wave / MetaSound Source", explanation: "Sound Wave kayıtlı ses verisidir; MetaSound Source ise node graph ile üretim, işleme ve parametre kontrolü sağlayan ses kaynağıdır." },
+      { term: "Attenuation", explanation: "Dünya içindeki sesin mesafe, spatialization ve cone davranışını tanımlar. 2D UI sesi ile 3D dünya sesi aynı ayara ihtiyaç duymaz." },
+      { term: "Concurrency", explanation: "Aynı sesin kaç instance'ının eşzamanlı çalabileceğini ve limit aşıldığında hangisinin duracağını kontrol eder." }
+    ],
+    workflow: ["Bir etkileşim Sound Wave'i ve gerekirse MetaSound Source oluştur; asset'i Content klasöründe düzenle.", "Attenuation asset'inde spatialization ve falloff eğrisini ayarla.", "Play Sound at Location ile sesi dünyada tetikle; UI sesi için 2D yaklaşımı ayrıca test et.", "MetaSound graph'ında volume veya pitch parametresi expose et ve Blueprint'ten gönder.", "Aynı sesi hızlı tekrarlayarak concurrency limitini ve ses yığılmasını gözlemle."],
+    checkpoints: ["2D ve 3D ses farkını açıklayabiliyorum.", "Attenuation ile uzaklık davranışını ayarlayabiliyorum.", "MetaSound parametresini runtime'da değiştirebiliyorum.", "Ses limitini kontrol etmeden spam üretmiyorum."],
+    assignment: "Bir kapı etkileşimi için açılma, kapanma ve kilitli sesleri tasarla. Seslerin konumdan gelmesini ve hızlı tekrarın concurrency ile sınırlanmasını sağla.",
+    successCriteria: ["Ses doğru dünya konumundan geliyor.", "Uzaklaşınca ses davranışı doğal azalıyor.", "Kilitli durumda yanlış açılma sesi çalmıyor.", "Hızlı tetikleme ses duvarı oluşturmuyor."]
+  },
+  ai: {
+    summary: "AI Perception'dan gelen duyusal veriyi Blackboard'a yazıp Behavior Tree içinde takip kararına dönüştüreceksin; sistemin kaybetme ve durma durumlarını da tasarlayacaksın.",
+    concepts: [
+      { term: "AI Controller", explanation: "Pawn'ın karar ve kontrol katmanıdır. Perception component, Blackboard ve Behavior Tree'yi birlikte yönetebilir." },
+      { term: "Blackboard", explanation: "AI çalışma zamanındaki hedef Actor, konum ve durum anahtarlarını taşır. Key türü Behavior Tree task'larının beklediği veriyle uyumlu olmalıdır." },
+      { term: "Behavior Tree", explanation: "Selector, Sequence, Decorator ve Task düğümleriyle karar akışı kurar. Başarılı takip kadar hedef kaybı da ağacın parçasıdır." }
+    ],
+    workflow: ["AI Controller, AI Character/Pawn ve Blackboard asset'lerini oluştur; Auto Possess ayarını kontrol et.", "Blackboard'da TargetActor Object ve gerekirse LastKnownLocation Vector key'leri tanımla.", "AI Perception component'e Sight sense ekle; görüş yarıçapı, peripheral angle ve lose sight değerlerini ayarla.", "On Target Perception Updated event'inde hedefi Blackboard'a yaz veya temizle.", "Behavior Tree'de hedef varsa Move To, yoksa devriye/idle Sequence'i çalıştır."],
+    checkpoints: ["AI Controller'ın Pawn'ı kontrol ettiğini biliyorum.", "Perception verisini Blackboard key'ine bağlayabiliyorum.", "Selector ve Sequence davranışını örnekleyebiliyorum.", "Hedef kaybolduğunda AI'nın sonsuza kadar eski hedefi takip etmediğini test ediyorum."],
+    assignment: "Bir devriye AI'ı oluştur. Oyuncuyu gördüğünde takip etsin, görüş kaybolunca son konuma gitsin ve kısa süre sonra devriyeye dönsün.",
+    successCriteria: ["AI doğru Pawn tarafından possessed.", "Görüş alanı ve mesafe ayarlanmış.", "TargetActor eklenip temizleniyor.", "Hedef kaybı için bitiş davranışı var."]
+  },
+  save: {
+    summary: "Save Game sistemiyle hangi verinin kalıcı olması gerektiğini seçip slot'a yazma, varlık kontrolü, yükleme ve sürüm uyumluluğu için temel bir kayıt akışı kuracaksın.",
+    concepts: [
+      { term: "SaveGame Class", explanation: "Kaydedilecek değişkenleri tanımlayan veri sınıfıdır. Runtime Actor referansı yerine kalıcı olması gereken basit değerler, isimler ve durumlar tercih edilir." },
+      { term: "Slot", explanation: "Kayıt dosyasının isimlendirilmiş hedefidir. Profile_01 gibi sabit ve açık bir slot adı kullanmak testte yanlış kaydı yükleme riskini azaltır." },
+      { term: "Save / Load Boundary", explanation: "Kaydetme isteği ile oyun state'ini uygulama anını ayırmak gerekir. Load sonrası level, UI ve Actor state'leri yeniden kurulmalıdır." }
+    ],
+    workflow: ["SG_PlayerProgress sınıfı oluştur; coins, completedDoors ve lastMap gibi serializable alanlar tanımla.", "Create Save Game Object ile varsayılan kayıt oluştur ve alanları mevcut state'ten doldur.", "Save Game to Slot ile açık bir slot adına yaz; başarı sonucunu logla.", "Does Save Game Exist ile ilk açılış ve kayıtlı kullanıcı akışını ayır.", "Load Game from Slot sonrası cast et, state'i Actor/UI sistemlerine uygula ve bozuk slot senaryosunu test et."],
+    checkpoints: ["Kaydedilebilir veri ile runtime object referansını ayırıyorum.", "Slot adı ve kullanıcı/harita kapsamını açıklayabiliyorum.", "İlk açılışta kayıt yok akışını ele alıyorum.", "Load sonrası UI'nın eski değerde kalmadığını kontrol ediyorum."],
+    assignment: "Basit görev sistemi için tamamlanan görev ID'lerini ve oyuncunun coin sayısını kaydet. Oyunu kapatıp açma yerine test slot'unu silerek ilk açılış ve mevcut kayıt akışlarını doğrula.",
+    successCriteria: ["Kayıt yoksa varsayılan state geliyor.", "Kayıt varsa doğru slot yükleniyor.", "Load sonrası gameplay ve UI aynı state'i gösteriyor.", "Bozuk veya eksik veri güvenli varsayılanla ele alınıyor."]
+  },
+  packaging: {
+    summary: "Packaging'i tek düğmeli export olarak değil; map listesi, cooking, platform, configuration ve temiz makine testlerinden oluşan bir teslim pipeline'ı olarak öğreneceksin.",
+    concepts: [
+      { term: "Cooking", explanation: "İçerikleri hedef platformun kullanacağı biçime hazırlar. Paket içine girmesi gereken map ve asset kapsamı doğru tanımlanmalıdır." },
+      { term: "Development / Shipping", explanation: "Development debug ve log kolaylığı sağlar; Shipping son kullanıcıya daha yakın, debug bilgisi azaltılmış yapılandırmadır." },
+      { term: "Maps & Modes", explanation: "Başlangıç map'i ve oyun modunun hangi sınıflarla açılacağını belirler. Paketlenen harita listesine eklenmeyen level build'de bulunmayabilir." }
+    ],
+    workflow: ["Project Settings'te Game Instance, GameMode ve Maps & Modes değerlerini kontrol et.", "Packaging Settings'te hedef platformu ve Development/Shipping konfigürasyonunu seç.", "Pakete girecek map'leri açıkça listele; kullanılmayan test map'lerini ayır.", "Development build üret, log ve Saved klasöründeki çıktıyı incele.", "Temiz bir makinede veya ayrı kullanıcı profilinde aç; eksik asset, input ve başlangıç map hatalarını not et."],
+    checkpoints: ["Editor'da çalışan map'in neden build'e girmeyebileceğini biliyorum.", "Development ile Shipping farkını açıklayabiliyorum.", "Cook başarısızlığını log'dan araştırabiliyorum.", "Build'i yalnızca kendi makinemde değil temiz ortamda test ediyorum."],
+    assignment: "TrainingRoom map'ini Development build olarak paketle. Başlangıç ekranından map'e gir, input ve sesleri test et; çıkan ilk üç log uyarısını sınıflandır.",
+    successCriteria: ["Build hedef platformda açılıyor.", "Doğru başlangıç map'i geliyor.", "Input ve asset'ler eksiksiz.", "Build çıktısı ve test notu arşivlenmiş."]
+  },
+  optimization: {
+    summary: "Performans sorununu tahminle değil, aynı senaryoda tekrarlanabilir ölçümle ayıracak; CPU, GPU, draw call ve memory maliyetlerinin farklı kök nedenlerini inceleyeceksin.",
+    concepts: [
+      { term: "Frame Time", explanation: "Bir frame'in tamamlanma süresidir. Game, Draw ve GPU sürelerini ayrı okumak darboğazın hangi tarafta olduğunu gösterir." },
+      { term: "Stat Unit", explanation: "Anlık temel süreleri hızlıca gösterir. Tek örnek yerine aynı kamera ve hareket senaryosunda karşılaştırmalı ölçüm yapılmalıdır." },
+      { term: "Unreal Insights / GPU Visualizer", explanation: "Insights CPU ve trace olaylarını derinleştirir; GPU Visualizer render pass maliyetlerini ayırmaya yardımcı olur." }
+    ],
+    workflow: ["Test sahnesi, çözünürlük ve kamera hareketini sabitle; önce baseline kaydı al.", "Stat Unit ile Frame, Game, Draw ve GPU sürelerini not et.", "GPU Visualizer veya Unreal Insights trace alarak pahalı pass/function bölgesini bul.", "Tek bir değişiklik yap: texture, shadow, mesh instance veya Niagara spawn rate.", "Aynı senaryoyu tekrar çalıştır; kalite kaybı ve frame time farkını birlikte değerlendir."],
+    checkpoints: ["CPU-bound ve GPU-bound farkını temel düzeyde ayırabiliyorum.", "Baseline olmadan optimizasyon yapmıyorum.", "Tek değişiklik/tek ölçüm prensibini uyguluyorum.", "Görüntü kalitesi düşüşünü performans kazancıyla birlikte değerlendiriyorum."],
+    assignment: "Kendi training room sahnende üç ölçüm al: düşük/yüksek shadow, farklı Niagara spawn rate ve bir texture değişimi. Önce/sonra değerleri ve görsel etkileri tabloya yaz.",
+    successCriteria: ["Test koşulları aynı.", "En az üç ölçüm kaydedilmiş.", "Darboğaz hipotezi ölçümle desteklenmiş.", "Optimizasyon sonrası görsel kalite bilinçli değerlendirilmiş."]
+  }
+};
+
+export const defaultExtendedLessonContent: ExtendedLessonContent = {
+  summary: "Bu ders, önceki modülde öğrendiğin kavramları küçük ve test edilebilir bir Unreal Engine 5 prototipinde birleştirir.",
+  concepts: [{ term: "Tekrarlanabilir workflow", explanation: "Her uygulama adımı, aynı başlangıç koşullarında yeniden çalıştırılabilecek şekilde isimlendirilir, kaydedilir ve test edilir." }],
+  workflow: ["Ön koşulları kontrol et ve yeni bir test map'i aç.", "Dersi küçük adımlara böl; her adımda Compile/Save ve PIE doğrulaması yap.", "Bir sorun çıktığında son çalışan adıma dön ve tek değişiklikle tekrar dene."],
+  checkpoints: ["Adımları sırayla uygulayabiliyorum.", "Sonucu PIE veya Preview'da doğruluyorum.", "Karşılaştığım hatayı ve çözümünü not ediyorum."],
+  assignment: "Dersin ana kavramını kullanan küçük bir prototip üret ve hangi adımları uyguladığını kısa bir teknik notla açıkla.",
+  successCriteria: ["Prototip çalışıyor.", "Asset ve Blueprint isimleri anlaşılır.", "Test sonucu kaydedilmiş."]
+};
