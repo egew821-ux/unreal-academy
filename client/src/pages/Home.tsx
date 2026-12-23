@@ -57,6 +57,7 @@ import { NodeEncyclopedia } from "../components/NodeEncyclopedia";
 import { CreatorHub } from "../components/CreatorHub";
 import { TroubleshootingCenter } from "../components/TroubleshootingCenter";
 import { AdminPanel } from "../components/AdminPanel";
+import { StudioRoadmap } from "../components/StudioRoadmap";
 
 type Lesson = {
   id: string;
@@ -2042,6 +2043,7 @@ export default function Home() {
               scrollTo("curriculum");
             }}
           />
+          <StudioRoadmap />
           <StudentTools
             lessons={effectiveLessons}
             selectedLessonId={selectedLesson?.id}
