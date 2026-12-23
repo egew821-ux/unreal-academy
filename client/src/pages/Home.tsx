@@ -58,6 +58,7 @@ import { CreatorHub } from "../components/CreatorHub";
 import { TroubleshootingCenter } from "../components/TroubleshootingCenter";
 import { AdminPanel } from "../components/AdminPanel";
 import { StudioRoadmap } from "../components/StudioRoadmap";
+import { CreatorReviewCenter } from "../components/CreatorReviewCenter";
 
 type Lesson = {
   id: string;
@@ -1661,6 +1662,7 @@ export default function Home() {
       window.scrollTo({ top: 0, behavior: reducedHints ? "auto" : "smooth" });
     if (label === "Blueprint Lab") scrollTo("blueprint-lab");
     if (label === "Studio Mode") scrollTo("studio-mode");
+    if (label === "Review Center") scrollTo("creator-review");
     if (label === "Projeler") scrollTo("effectiveProjects");
     if (label === "Eğitimler") scrollTo("curriculum");
     if (label === "Sözlük") scrollTo("glossary");
@@ -1778,6 +1780,7 @@ export default function Home() {
             { label: "Eğitimler", icon: BookOpen },
             { label: "Blueprint Lab", icon: Code2 },
             { label: "Studio Mode", icon: Sparkles },
+            { label: "Review Center", icon: Award },
             { label: "Projeler", icon: FolderKanban },
             { label: "Sözlük", icon: Compass },
             { label: "Hata Merkezi", icon: Wrench },
@@ -2051,6 +2054,7 @@ export default function Home() {
               if (lesson) openLesson(lesson);
             }}
           />
+          <CreatorReviewCenter />
           <StudentTools
             lessons={effectiveLessons}
             selectedLessonId={selectedLesson?.id}
