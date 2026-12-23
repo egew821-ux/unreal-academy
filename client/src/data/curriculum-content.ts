@@ -209,6 +209,102 @@ export const extendedLessonContent: Record<string, ExtendedLessonContent> = {
     checkpoints: ["CPU-bound ve GPU-bound farkını temel düzeyde ayırabiliyorum.", "Baseline olmadan optimizasyon yapmıyorum.", "Tek değişiklik/tek ölçüm prensibini uyguluyorum.", "Görüntü kalitesi düşüşünü performans kazancıyla birlikte değerlendiriyorum."],
     assignment: "Kendi training room sahnende üç ölçüm al: düşük/yüksek shadow, farklı Niagara spawn rate ve bir texture değişimi. Önce/sonra değerleri ve görsel etkileri tabloya yaz.",
     successCriteria: ["Test koşulları aynı.", "En az üç ölçüm kaydedilmiş.", "Darboğaz hipotezi ölçümle desteklenmiş.", "Optimizasyon sonrası görsel kalite bilinçli değerlendirilmiş."]
+  },
+  "collision-interaction": {
+    summary: "Bu derste oyuncunun baktığı nesneyi Collision ve Line Trace ile bulup, yalnızca gerçekten etkileşilebilir hedeflerde geri bildirim üreten bir temel kuracaksın.",
+    concepts: [
+      { term: "Collision Channel", explanation: "Trace ve fizik sorgularının hangi nesneleri göreceğini belirler. Özel kanal kullanmak, görünür mesh ile etkileşim kuralını birbirinden ayırır." },
+      { term: "Hit Result", explanation: "Trace'in çarptığı Actor, component, konum ve yüzey bilgilerini taşır. Bu veriyi filtrelemeden doğrudan kullanmak yanlış hedef geri bildirimi üretebilir." },
+      { term: "Gameplay Tag", explanation: "Bir Actor'ın Interactable gibi anlamını sınıf cast'i yapmadan ifade eder. Birden fazla Blueprint sınıfının ortak davranışa katılmasını kolaylaştırır." }
+    ],
+    workflow: ["Trace başlangıç ve bitiş noktalarını kamera yönüyle hesapla; Actor konumunu doğrudan kullanma.", "Visibility yerine amaca özel bir trace channel seç ve collision response'ları tek tek test et.", "Out Hit içindeki Hit Actor'ı Is Valid ve tag kontrolünden geçir.", "Hedef değiştiğinde prompt'u güncelle; hedef yok olduğunda eski prompt'u temizle."],
+    checkpoints: ["Trace uzunluğunu ve kanalını bilinçli seçiyorum.", "Hit Result içinden güvenli hedef çıkarıyorum.", "Geçersiz hedefte UI geri bildirimini temizliyorum.", "Collision debug görünümünü kullanarak sorunu ayırıyorum."],
+    assignment: "Bir kapı, sandık ve dekor prop'u aynı sahneye koy. Yalnızca kapı ve sandıkta etkileşim prompt'u göster; dekorun trace'i engellemediğini doğrula.",
+    successCriteria: ["Kapı ve sandık doğru algılanıyor.", "Dekor yanlış hedef olarak raporlanmıyor.", "Hedef değişiminde prompt takılı kalmıyor.", "Collision ayarları kısa bir notla belgelenmiş."]
+  },
+  "blueprint-functions": {
+    summary: "Graph'ı büyütmeden yeniden kullanılabilir davranışlar tasarlayacak, hangi verinin Function'a girip çıktığını açık bir sözleşmeyle belirleyeceksin.",
+    concepts: [
+      { term: "Function", explanation: "Belirli bir sorumluluğu olan, input/output pinleriyle çağrılabilen Blueprint alt akışıdır. Debug ve tekrar kullanım için graph'ı bölümlere ayırır." },
+      { term: "Pure Function", explanation: "Execution pinleri olmadan yalnızca veri üretir. Yan etki oluşturmayan hesaplamalar için okunaklıdır; gameplay state değiştiren işler pure yapılmamalıdır." },
+      { term: "Macro", explanation: "Execution akışını da kapsayan yeniden kullanılabilir graph parçasıdır. Kısa ortak akışlarda yararlı, karmaşık iş kurallarında ise Function kadar sınırlandırılabilir değildir." }
+    ],
+    workflow: ["Önce tekrar eden akışın sorumluluğunu tek cümleyle yaz.", "Function input/output pinlerini varsayılan değerler ve isimlerle tanımla.", "Function içindeki Cast ve global referansları azaltarak test edilebilirliği artır.", "Aynı davranışı Macro ile kurup node okunabilirliği ve debug adımını karşılaştır."],
+    checkpoints: ["Bir Function'ın tek sorumluluğunu açıklayabiliyorum.", "Pure Function'ı state değiştiren işte kullanmıyorum.", "Output pinlerini anlamlı adlandırıyorum.", "Function çağrısını iki farklı Actor'da yeniden kullanıyorum."],
+    assignment: "Bir kapı için CanOpen fonksiyonu ve OpenDoor fonksiyonu tasarla. Ana graph yalnızca input, kontrol ve sonuç akışını gösterecek kadar sade kalsın.",
+    successCriteria: ["Tekrarlanan node grubu kaldırılmış.", "Input/output sözleşmesi okunabilir.", "Fonksiyon iki farklı durumda test edilmiş.", "Hata durumu veya false sonucu ele alınmış."]
+  },
+  "blueprint-communication": {
+    summary: "Cast zincirlerini azaltarak kapı, sandık ve UI gibi sistemlerin ortak bir iletişim sözleşmesi üzerinden haberleşmesini sağlayacaksın.",
+    concepts: [
+      { term: "Blueprint Interface", explanation: "Farklı sınıfların aynı fonksiyon imzasını uygulamasını sağlar. Çağıran taraf hedefin somut sınıfını bilmeden mesaj gönderebilir." },
+      { term: "Event Dispatcher", explanation: "Bir olayın dinleyicilere yayınlanmasını sağlar. Yayıncı dinleyicinin kim olduğunu bilmez; bu da UI ve gameplay sistemlerinin bağını gevşetir." },
+      { term: "Direct Cast", explanation: "Özel sınıf özelliklerine erişim için kullanışlıdır ancak her Actor'ın aynı sınıfa dönüşeceğini varsayarsa bağımlılık ve bakım maliyeti üretir." }
+    ],
+    workflow: ["Interface fonksiyonlarını davranış odaklı ve küçük tut.", "Kapı ile sandığın Interact çağrısına verdiği farklı sonucu test et.", "Dispatcher'ı BeginPlay'de bir kez bind et ve EndPlay'de temizleme ihtiyacını kontrol et.", "Interface olmayan hedefte güvenli false akışı üret; başarısız mesajı oyunu durdurmasın."],
+    checkpoints: ["Interface message ile doğrudan Cast farkını biliyorum.", "Dispatcher'ı doğru yaşam döngüsünde bağlıyorum.", "Aynı çağrıyı farklı Actor sınıflarında çalıştırıyorum.", "Bağlantı kopukluğunu debug mesajıyla bulabiliyorum."],
+    assignment: "Kapı açıldığında Objective Widget'ına Dispatcher ile bildirim gönder. Aynı interface'i bir sandıkta farklı ses ve sonuçla uygula.",
+    successCriteria: ["Kapı ve sandık ortak sözleşmeyle çalışıyor.", "UI somut kapı sınıfını bilmiyor.", "Dispatcher iki kez bind edilip çift mesaj üretmiyor.", "Geçersiz hedef oyunu kırmıyor."]
+  },
+  "data-assets": {
+    summary: "Veri ile davranışı ayırarak item ve görev içeriklerini graph'a yeni node eklemeden çoğaltabileceğin bir data-driven prototip kuracaksın.",
+    concepts: [
+      { term: "Struct", explanation: "Birbiriyle ilişkili alanları ortak bir veri şekli altında toplar. Data Table satırlarının kolonları çoğunlukla struct üzerinden tanımlanır." },
+      { term: "Data Table", explanation: "Aynı struct şemasına sahip satırları isimle erişilebilir hale getirir. Çok sayıda benzer içerik için hızlı düzenleme sağlar." },
+      { term: "Primary Data Asset", explanation: "Tek bir tasarım varlığını kimlik, referans ve metadata ile paketler. Asset Browser ve içerik organizasyonu için daha anlamlı olabilir." }
+    ],
+    workflow: ["Struct alanlarının runtime'da gerçekten ihtiyaç duyulan veriyle sınırlı olduğundan emin ol.", "Row Name için benzersiz ve koddan okunabilir bir adlandırma kuralı kullan.", "Get Data Table Row başarısız olduğunda güvenli varsayılan item döndür veya işlemi durdur.", "Data Asset'i UI, pickup ve envanter akışında aynı kaynaktan okut."],
+    checkpoints: ["Veriyi Blueprint graph'ından ayırıyorum.", "Eksik Data Table satırını kontrol ediyorum.", "Aynı item verisini birden fazla sistemde kullanıyorum.", "Struct değişikliğinin tüketicilere etkisini kontrol ediyorum."],
+    assignment: "Üç item'lı küçük bir pickup kataloğu kur. Pickup Actor yalnızca Row Name alsın; isim, ikon ve değer bilgisini Data Table'dan okuyup UI'da göstersin.",
+    successCriteria: ["Yeni item eklemek için graph değişmiyor.", "Eksik satır güvenli ele alınıyor.", "UI ve pickup aynı veriyi kullanıyor.", "Row Name ve struct alanları belgelenmiş."]
+  },
+  "ui-menus": {
+    summary: "Pause menüsünü yalnızca görsel olarak değil, oyun durumu, input odağı ve klavye/gamepad erişilebilirliğiyle birlikte tasarlayacaksın.",
+    concepts: [
+      { term: "Input Mode", explanation: "Input'un yalnızca game'e, yalnızca UI'ya veya ikisine birden gönderileceğini belirler. Pause ekranında bu karar açık olmalıdır." },
+      { term: "Focus", explanation: "Klavye ve gamepad kullanıcılarının hangi widget ile etkileştiğini gösterir. İlk focus atanmadığında menü fare olmadan kullanılamayabilir." },
+      { term: "Pause State", explanation: "Oyunun zaman akışını durdurur ancak UI animasyonu veya menü input'u için bilinçli istisnalar gerekebilir." }
+    ],
+    workflow: ["Pause açılmadan önce mevcut input mode ve cursor durumunu kaydet.", "Create Widget sonrası Add to Viewport, Set Input Mode ve Set Keyboard Focus sırasını koru.", "Resume ve ESC akışında menüyü kaldır, input mode'u geri yükle ve oyunu devam ettir.", "Mouse, klavye ve gamepad ile aynı menüyü baştan sona test et."],
+    checkpoints: ["Pause sırasında karakter hareket etmiyor.", "İlk focus görünür ve gamepad ile ilerlenebiliyor.", "Resume sonrası gameplay input'u geri geliyor.", "Menü tekrar açıldığında duplicate widget oluşmuyor."],
+    assignment: "Resume, Settings ve Quit butonları olan bir pause menüsü üret. Ayarlar alt panelinden dönünce focus ana menüdeki doğru butona geri gelsin.",
+    successCriteria: ["Pause/resume state'i tutarlı.", "Klavye ve gamepad ile menü tamamlanıyor.", "Focus kaybolmuyor.", "Her açılışta tek widget instance var."]
+  },
+  "animation-montages": {
+    summary: "Locomotion sistemini bozmadan tek seferlik saldırı veya etkileşim animasyonunu oynatacak ve animasyon zamanını gameplay event'ine bağlayacaksın.",
+    concepts: [
+      { term: "Montage Slot", explanation: "Animasyonun AnimGraph içinde hangi katmana karışacağını belirler. Full Body ve üst gövde slotları farklı gameplay ihtiyaçlarına hizmet eder." },
+      { term: "Anim Notify", explanation: "Animasyonun belirli karesinde event üretir. Hasar, ayak sesi veya efekt gibi zaman duyarlı olayları timer tahmini yerine animasyonla eşler." },
+      { term: "Blend In/Out", explanation: "Montage'un mevcut poza yumuşak girip çıkmasını sağlar. Aşırı uzun veya kısa değerler tepki hissini bozabilir." }
+    ],
+    workflow: ["Montage slot'unu karakterin AnimGraph'ındaki Slot node ile eşleştir.", "Input event'ten Montage Play çağır ve oynatma sırasında yeni input davranışını karar ver.", "Notify State ile saldırı aktif penceresini tanımla; hasarı yalnızca bu pencerede uygula.", "Animasyon farklı hızlarda oynatıldığında Notify zamanlamasını tekrar gözden geçir."],
+    checkpoints: ["Montage doğru slotta oynuyor.", "Locomotion geçişi kırılmıyor.", "Hasar yalnızca notify penceresinde oluşuyor.", "Blend değerlerini hissiyat ve ölçümle ayarlıyorum."],
+    assignment: "Bir yakın dövüş saldırısı prototipi kur. Saldırı tuşu Montage oynatsın, Anim Notify ile tek bir hit event'i yayınlasın ve saldırı bitince locomotion'a dönsün.",
+    successCriteria: ["Aynı saldırı spam ile sınırsız hasar vermiyor.", "Animasyon ve hit zamanı uyumlu.", "Karakter hareketi bilinçli kısıtlanmış.", "Montage bittiğinde state temizleniyor."]
+  },
+  "ai-patrol": {
+    summary: "Oyuncuyu arayan ve kaybettiğinde anlamlı davranan bir AI devriyesi kuracak, Navigation ve Perception sorunlarını debug araçlarıyla ayıracaksın.",
+    concepts: [
+      { term: "Nav Mesh", explanation: "AI'nın yürüyebileceği alanı temsil eder. Behavior Tree doğru olsa bile navmesh eksik veya güncel değilse Move To başarısız olabilir." },
+      { term: "Last Known Location", explanation: "Hedef görünmez olduğunda AI'nın son araştıracağı konumdur. Bu bilgi temizlenmezse AI eski hedefi sonsuza kadar canlı sanabilir." },
+      { term: "AI Debugger", explanation: "Perception, Blackboard, path ve behavior tree durumlarını oyun sırasında görünür kılar. Tahmin yerine canlı state okumayı sağlar." }
+    ],
+    workflow: ["Patrol point Actor'larını isimlendir ve controller'ın referans listesini doğrula.", "Nav Mesh bounds değiştiğinde yeniden build ederek yeşil yürünebilir alanı kontrol et.", "Stimulus başarılı ve başarısız olduğunda Blackboard key'lerini ayrı ayrı izle.", "Araştırma timer'ı bitince hedefi temizle ve devriye index'ini deterministik ilerlet."],
+    checkpoints: ["AI navmesh üzerinde ilerliyor.", "Oyuncu görülünce hedef yazılıyor.", "Hedef kaybolunca son konum araştırılıyor.", "Araştırma bitince eski hedef temizleniyor."],
+    assignment: "Üç noktalı devriye kur. AI oyuncuyu görünce takip etsin, görüş kaybolunca son konuma gitsin ve beş saniye sonra sıradaki devriye noktasına dönsün.",
+    successCriteria: ["Devriye döngüsü tekrar edilebilir.", "Görüş kaybı sonsuz takip üretmiyor.", "Move To başarısızlığı log/debug ile ayırt ediliyor.", "Blackboard state'i her geçişte doğru."]
+  },
+  "save-versioning": {
+    summary: "Kayıt formatı değiştiğinde oyuncu ilerlemesini kaybetmeden eski slotları yeni şemaya taşıyacak kontrollü bir migration akışı tasarlayacaksın.",
+    concepts: [
+      { term: "SchemaVersion", explanation: "Kaydın hangi veri sözleşmesiyle üretildiğini gösteren sayıdır. Load sırasında hangi migration adımlarının çalışacağını belirler." },
+      { term: "Atomic Save", explanation: "Kayıt tamamlanmadan ana slotu bozmamak için önce geçici hedefe yazma ve başarı sonrası değiştirme yaklaşımıdır." },
+      { term: "Safe Default", explanation: "Eksik veya bozuk alan geldiğinde oyunun çökmesi yerine kullanılacak kontrollü başlangıç değeridir." }
+    ],
+    workflow: ["Yeni alan eklemeden önce mevcut slot şemasını ve varsayılanını yazılı hale getir.", "Load sonrası version switch ile küçük ve tekrar çalıştırılabilir migration adımları uygula.", "Geçici slot yazımının başarı sonucunu doğrulamadan ana slotu değiştirme.", "Bozuk JSON, eksik alan ve gelecekteki bilinmeyen sürüm senaryolarını test et."],
+    checkpoints: ["Eski kayıt yeni sürümde açılıyor.", "Eksik alan güvenli varsayılan alıyor.", "Kayıt yazımı yarıda kalırsa ana slot korunuyor.", "Migration birden fazla kez çalıştırıldığında veri bozulmuyor."],
+    assignment: "Önce coin ve görev listesi içeren v1 save üret, sonra playtime alanı ekleyerek v2'ye geçir. Her iki sürümün load testini ve migration notunu teslim et.",
+    successCriteria: ["v1 slot v2 state'e dönüşüyor.", "Yeni alan doğru varsayılanla başlıyor.", "Bozuk slot oyunu kilitlemiyor.", "Version ve migration sonucu loglanıyor."]
   }
 };
 
