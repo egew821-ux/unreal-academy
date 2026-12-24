@@ -1674,6 +1674,21 @@ export default function Home() {
     if (label === "Hata Merkezi") scrollTo("troubleshooting");
     if (label === "Ayarlar") setSettingsOpen(true);
   };
+  const navigateFromOverflow = (label: string) => {
+    setMoreOpen(false);
+    setActive(label);
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        const targetId = {
+          "Blueprint Lab": "blueprint-lab",
+          "Review Center": "creator-review",
+          Sözlük: "glossary",
+          "Hata Merkezi": "troubleshooting",
+        }[label];
+        if (targetId) scrollTo(targetId);
+      });
+    });
+  };
   const openGlobalResult = (result: { kind: string; target: string }) => {
     navigate(
       result.kind === "Ders"
@@ -1921,14 +1936,14 @@ export default function Home() {
               )}
             </div>
             <div className="more-menu-wrap">
-              <button className="icon-button" aria-label="Daha fazla bölüm aç" aria-expanded={moreOpen} onClick={() => setMoreOpen(open => !open)}>
+              <button type="button" className="icon-button" aria-label="Daha fazla bölüm aç" aria-haspopup="menu" aria-expanded={moreOpen} onClick={() => setMoreOpen(open => !open)}>
                 <MoreHorizontal size={19} />
               </button>
               {moreOpen && (
                 <div className="more-menu" role="menu">
                   <div className="more-menu-heading"><span>DAHA FAZLA</span><small>Çalışma alanı araçları</small></div>
                   {[{ label: "Blueprint Lab", icon: Code2 }, { label: "Review Center", icon: Award }, { label: "Sözlük", icon: Compass }, { label: "Hata Merkezi", icon: Wrench }].map(({ label, icon: Icon }) => (
-                    <button key={label} type="button" role="menuitem" onClick={() => { navigate(label); setMoreOpen(false); }}><Icon size={15} /><span>{label}</span><ChevronRight size={13} /></button>
+                    <button key={label} type="button" role="menuitem" onClick={() => navigateFromOverflow(label)}><Icon size={15} /><span>{label}</span><ChevronRight size={13} /></button>
                   ))}
                 </div>
               )}
