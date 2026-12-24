@@ -1937,7 +1937,7 @@ export default function Home() {
             </div>
           </div>
         </header>
-        <div className="page-wrap">
+        <div className="page-wrap" data-view={active}>
           {currentUserQuery.data?.role === "admin" && (
             <AdminPanel
               lessons={effectiveLessons}
