@@ -21,6 +21,7 @@ import {
   Gauge,
   Layers3,
   Menu,
+  MoreHorizontal,
   Play,
   RotateCcw,
   Rocket,
@@ -1168,6 +1169,7 @@ export default function Home() {
   );
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [reducedHints, setReducedHints] = useState(false);
   const [studySnapshot, setStudySnapshot] = useState<StudyRecord>(() =>
     readLocal("unreal-academy-study-time-v1", {
@@ -1780,12 +1782,8 @@ export default function Home() {
           {[
             { label: "Genel Bakış", icon: Gauge },
             { label: "Eğitimler", icon: BookOpen },
-            { label: "Blueprint Lab", icon: Code2 },
             { label: "Studio Mode", icon: Sparkles },
-            { label: "Review Center", icon: Award },
             { label: "Projeler", icon: FolderKanban },
-            { label: "Sözlük", icon: Compass },
-            { label: "Hata Merkezi", icon: Wrench },
           ].map(({ label, icon: Icon }) => (
             <button
               key={label}
@@ -1918,6 +1916,19 @@ export default function Home() {
                   <p>
                     <Flame size={15} /> 7 günlük öğrenme serin devam ediyor.
                   </p>
+                </div>
+              )}
+            </div>
+            <div className="more-menu-wrap">
+              <button className="icon-button" aria-label="Daha fazla bölüm aç" aria-expanded={moreOpen} onClick={() => setMoreOpen(open => !open)}>
+                <MoreHorizontal size={19} />
+              </button>
+              {moreOpen && (
+                <div className="more-menu" role="menu">
+                  <div className="more-menu-heading"><span>DAHA FAZLA</span><small>Çalışma alanı araçları</small></div>
+                  {[{ label: "Blueprint Lab", icon: Code2 }, { label: "Review Center", icon: Award }, { label: "Sözlük", icon: Compass }, { label: "Hata Merkezi", icon: Wrench }].map(({ label, icon: Icon }) => (
+                    <button key={label} type="button" role="menuitem" onClick={() => { navigate(label); setMoreOpen(false); }}><Icon size={15} /><span>{label}</span><ChevronRight size={13} /></button>
+                  ))}
                 </div>
               )}
             </div>
