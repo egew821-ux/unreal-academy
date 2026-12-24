@@ -63,6 +63,7 @@ import { AdminPanel } from "../components/AdminPanel";
 import { StudioRoadmap } from "../components/StudioRoadmap";
 import { CreatorReviewCenter } from "../components/CreatorReviewCenter";
 import { WeeklySprintPlanner } from "../components/WeeklySprintPlanner";
+import { TodayCommandCenter } from "../components/TodayCommandCenter";
 
 type Lesson = {
   id: string;
@@ -2078,6 +2079,15 @@ export default function Home() {
             onViewCurriculum={() => {
               navigate("Eğitimler");
               scrollTo("curriculum");
+            }}
+          />
+          <TodayCommandCenter
+            lessons={effectiveLessons}
+            progress={lessonProgress}
+            studyMinutes={Math.floor(studyRecord.totalSeconds / 60)}
+            onOpenLesson={lesson => {
+              const fullLesson = effectiveLessons.find(item => item.id === lesson.id);
+              if (fullLesson) openLesson(fullLesson);
             }}
           />
           <WeeklySprintPlanner />
