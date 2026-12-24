@@ -23,9 +23,11 @@ import {
   Menu,
   Play,
   RotateCcw,
+  Rocket,
   Save,
   Search,
   Settings2,
+  ShieldCheck,
   SlidersHorizontal,
   Sparkles,
   Target,
@@ -1832,6 +1834,7 @@ export default function Home() {
             <ChevronRight size={14} />
             <b>{active}</b>
           </div>
+          <div className="topbar-product-status"><span /> Unreal Academy <small>PRODUCTION LEARNING SYSTEM</small></div>
           <div className="top-actions">
             <label className="global-search">
               <Search size={16} />
@@ -1947,7 +1950,7 @@ export default function Home() {
           <section className="hero-section" aria-labelledby="welcome-title">
             <div>
               <p className="eyebrow">
-                <span className="status-dot" /> ÖĞRENME KOKPİTİ · UE 5.4
+                <span className="status-dot" /> UNREAL ACADEMY · PRODUCTION LEARNING SYSTEM
               </p>
               <h1 id="welcome-title">
                 Bugün oyununun
@@ -1955,16 +1958,13 @@ export default function Home() {
                 <span>bir parçasını daha</span> inşa et.
               </h1>
               <p className="hero-copy">
-                Kaldığın yerden devam et. Blueprint mantığını öğren, gerçek
-                sistemler kur ve kendi oyununu adım adım geliştir.
+                Unreal Engine öğrenimini gerçek üretim disiplinine dönüştür. Blueprint mantığını öğren, oynanabilir sistemler kur ve portfolyona koyabileceğin projeler çıkar.
               </p>
-              <button
-                className="primary-button"
-                onClick={() => scrollTo("continue-learning")}
-              >
-                <Play size={16} fill="currentColor" /> Kaldığın yerden devam et{" "}
-                <ArrowRight size={16} />
-              </button>
+              <div className="hero-actions">
+                <button className="primary-button" onClick={() => scrollTo("continue-learning")}><Play size={16} fill="currentColor" /> Öğrenmeye devam et <ArrowRight size={16} /></button>
+                <button className="outline-button" onClick={() => scrollTo("studio-mode")}><Rocket size={15} /> Studio Mode</button>
+              </div>
+              <div className="hero-proof"><span><b>16</b> modül</span><span><b>281</b> uygulamalı ders</span><span><b>3</b> üretim yolu</span></div>
             </div>
             <div className="hero-visual" aria-hidden="true">
               <div className="orbit orbit-one" />
@@ -1980,6 +1980,11 @@ export default function Home() {
               </div>
             </div>
           </section>
+          <div className="academy-proof-strip" aria-label="Platform özellikleri">
+            <div><ShieldCheck size={16} /><span><b>Gerçek proje akışı</b><small>Fikirden oynanabilir build'e</small></span></div>
+            <div><Target size={16} /><span><b>Yaparak öğren</b><small>Her derste checkpoint ve teslim</small></span></div>
+            <div><Award size={16} /><span><b>Portfolyo odaklı</b><small>Review Center ile son kalite kapısı</small></span></div>
+          </div>
           <section className="metric-grid" aria-label="Öğrenme özeti">
             <div className="metric-card featured">
               <div className="metric-icon cyan">
