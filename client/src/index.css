@@ -6547,3 +6547,30 @@ body {
 .today-command-reset { display: inline-flex; align-items: center; gap: 5px; margin-top: 13px; color: #718797; background: transparent; font-size: .62rem; cursor: pointer; }
 .today-command-reset:hover { color: #d4e4ec; }
 @media (max-width: 800px) { .today-command { padding: 20px 14px; }.today-command-heading { gap: 14px; flex-direction: column; }.today-command-score { text-align: left; }.today-command-score small { justify-content: flex-start; }.today-command-tasks { grid-template-columns: 1fr; }.today-task { min-height: 70px; } }
+
+/* Production resource library */
+.resource-library { margin: 24px 0; padding: 26px; border: 1px solid rgba(115,145,165,.2); border-radius: 18px; background: linear-gradient(145deg, rgba(16,25,34,.96), rgba(10,15,22,.98)); }
+.resource-library-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.resource-library-heading h2 { margin: 8px 0 6px; color: #f2f9fc; font-size: clamp(1.25rem, 2vw, 1.75rem); letter-spacing: -.04em; }
+.resource-library-heading p:not(.eyebrow) { margin: 0; color: #849aa9; font-size: .76rem; }
+.resource-count { padding: 7px 9px; color: #9bb2c0; border: 1px solid rgba(50,214,255,.18); border-radius: 7px; background: rgba(50,214,255,.06); font-size: .63rem; white-space: nowrap; }
+.resource-toolbar { display: flex; align-items: center; gap: 12px; margin: 20px 0 14px; }
+.resource-search { display: flex; align-items: center; gap: 8px; min-width: 230px; padding: 9px 10px; color: #708596; border: 1px solid rgba(115,145,165,.24); border-radius: 8px; background: #0d1720; }
+.resource-search input { width: 100%; color: #e5f2f7; border: 0; outline: 0; background: transparent; font-size: .7rem; }
+.resource-filters { display: flex; gap: 5px; overflow-x: auto; }
+.resource-filters button { display: inline-flex; align-items: center; gap: 5px; padding: 8px 9px; color: #8296a5; border: 1px solid transparent; border-radius: 7px; background: transparent; font-size: .62rem; white-space: nowrap; cursor: pointer; }
+.resource-filters button:hover, .resource-filters button.is-active { color: #061016; border-color: #32d6ff; background: #32d6ff; }
+.resource-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+.resource-card { display: flex; min-height: 175px; flex-direction: column; padding: 14px; border: 1px solid rgba(115,145,165,.17); border-radius: 11px; background: rgba(5,11,17,.5); transition: border-color .2s, transform .2s; }
+.resource-card:hover { border-color: rgba(50,214,255,.38); transform: translateY(-2px); }
+.resource-card-top, .resource-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.resource-type { display: inline-flex; align-items: center; gap: 5px; color: #32d6ff; font: 700 .57rem ui-monospace; letter-spacing: .08em; text-transform: uppercase; }
+.resource-favorite { display: grid; width: 27px; height: 27px; place-items: center; color: #627888; border-radius: 6px; background: transparent; cursor: pointer; }
+.resource-favorite:hover, .resource-favorite.is-active { color: #ff8ca0; background: rgba(255,140,160,.1); }
+.resource-card h3 { margin: 16px 0 7px; color: #e4f2f7; font-size: .82rem; }
+.resource-card p { margin: 0; color: #8298a8; font-size: .67rem; line-height: 1.5; }
+.resource-card-footer { align-items: flex-end; margin-top: auto; padding-top: 15px; color: #718797; font-size: .58rem; }
+.resource-card-footer a { display: inline-flex; align-items: center; gap: 4px; color: #32d6ff; white-space: nowrap; }
+.resource-empty { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 100px; color: #8095a4; border: 1px dashed rgba(115,145,165,.25); border-radius: 10px; font-size: .72rem; }
+@media (max-width: 900px) { .resource-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .resource-library { padding: 20px 14px; }.resource-library-heading { flex-direction: column; gap: 12px; }.resource-toolbar { align-items: stretch; flex-direction: column; }.resource-search { min-width: 0; }.resource-grid { grid-template-columns: 1fr; }.resource-card { min-height: 150px; } }

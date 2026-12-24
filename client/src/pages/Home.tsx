@@ -64,6 +64,7 @@ import { StudioRoadmap } from "../components/StudioRoadmap";
 import { CreatorReviewCenter } from "../components/CreatorReviewCenter";
 import { WeeklySprintPlanner } from "../components/WeeklySprintPlanner";
 import { TodayCommandCenter } from "../components/TodayCommandCenter";
+import { ResourceLibrary } from "../components/ResourceLibrary";
 
 type Lesson = {
   id: string;
@@ -2090,6 +2091,7 @@ export default function Home() {
               if (fullLesson) openLesson(fullLesson);
             }}
           />
+          <ResourceLibrary />
           <WeeklySprintPlanner />
           <StudioRoadmap
             onOpenLesson={lessonId => {
