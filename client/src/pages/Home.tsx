@@ -62,6 +62,7 @@ import { TroubleshootingCenter } from "../components/TroubleshootingCenter";
 import { AdminPanel } from "../components/AdminPanel";
 import { StudioRoadmap } from "../components/StudioRoadmap";
 import { CreatorReviewCenter } from "../components/CreatorReviewCenter";
+import { WeeklySprintPlanner } from "../components/WeeklySprintPlanner";
 
 type Lesson = {
   id: string;
@@ -2064,6 +2065,7 @@ export default function Home() {
               scrollTo("curriculum");
             }}
           />
+          <WeeklySprintPlanner />
           <StudioRoadmap
             onOpenLesson={lessonId => {
               const lesson = effectiveLessons.find(item => item.id === lessonId);
